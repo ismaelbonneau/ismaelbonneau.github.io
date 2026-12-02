@@ -1,0 +1,53 @@
+---
+layout: default
+---
+{%- include cover.html item=page -%}
+{%- include gpx_urls.html item=page -%}
+<article>
+  <header class="wrap article-head">
+    <a class="back" href="{{ '/bicycle/' | relative_url }}">← All bicycle trips</a>
+    <h1>{{ page.title }}</h1>
+    {% if page.summary %}<p class="dek">{{ page.summary }}</p>{% endif %}
+    <dl class="facts">
+      {% if gpx_urls.size > 0 or page.distance_km %}
+      <div><dt>Distance</dt><dd data-stat="distance">{% if page.distance_km %}{{ page.distance_km }} km{% else %}…{% endif %}</dd></div>
+      {% endif %}
+      {% if page.from and page.to %}<div><dt>Route</dt><dd>{{ page.from }} → {{ page.to }}</dd></div>{% endif %}
+      {% if page.days %}<div><dt>Days</dt><dd>{{ page.days }}</dd></div>{% endif %}
+      {% if gpx_urls.size > 0 or page.elevation_m %}
+      <div><dt>Climbing</dt><dd data-stat="gain">{% if page.elevation_m %}{{ page.elevation_m }} m{% else %}…{% endif %}</dd></div>
+      {% endif %}
+      {% if page.period %}<div><dt>When</dt><dd>{{ page.period }}</dd></div>{% endif %}
+    </dl>
+  </header>
+
+  {% if gpx_urls.size > 0 %}
+  <section class="wrap">
+    <div class="ride-map" id="ride-map" data-gpx='{{ gpx_urls | jsonify }}'
+         {% if page.distance_km %}data-fixed-distance{% endif %}
+         {% if page.elevation_m %}data-fixed-gain{% endif %}></div>
+    <ul class="stages" id="stages"></ul>
+    <div class="elevation" id="elevation" aria-label="Elevation profile"></div>
+  </section>
+  {% elsif page.cover %}
+  <figure class="wrap article-cover">
+    <img src="{{ page.cover | relative_url }}" alt="{{ page.title }}">
+  </figure>
+  {% endif %}
+
+  <div class="wrap prose" style="margin-top: 56px">
+    {{ content }}
+  </div>
+
+  {% if page.strava_activities and page.strava_activities.size > 0 %}
+  <section class="wrap">
+    <div class="section-title"><h2>On Strava</h2></div>
+    <div class="strava">
+      {% for id in page.strava_activities %}
+      <div class="strava-embed-placeholder" data-embed-type="activity" data-embed-id="{{ id }}" data-style="standard"></div>
+      {% endfor %}
+    </div>
+    <script src="https://strava-embeds.com/embed.js" defer></script>
+  </section>
+  {% endif %}
+</article>

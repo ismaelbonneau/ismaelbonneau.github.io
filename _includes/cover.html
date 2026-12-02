@@ -1,0 +1,12 @@
+{%- comment -%}
+  Resolves the cover image of a trip or ride into `cover_url`:
+  the explicit `cover` field, else the first photo of `photos_dir`.
+  Usage: {% include cover.html item=page %}
+{%- endcomment -%}
+{%- assign cover_url = nil -%}
+{%- if include.item.cover -%}
+  {%- assign cover_url = include.item.cover -%}
+{%- else -%}
+  {%- include photos.html dir=include.item.photos_dir -%}
+  {%- if photos.size > 0 -%}{%- assign cover_url = photos.first.path -%}{%- endif -%}
+{%- endif -%}

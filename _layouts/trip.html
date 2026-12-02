@@ -1,0 +1,27 @@
+---
+layout: default
+---
+{%- include cover.html item=page -%}
+<article>
+  <header class="wrap article-head">
+    <a class="back" href="{{ '/travel/' | relative_url }}">← All trips</a>
+    <h1>{{ page.title }}</h1>
+    {% if page.summary %}<p class="dek">{{ page.summary }}</p>{% endif %}
+    <dl class="facts">
+      {% if page.country %}<div><dt>Country</dt><dd>{{ page.country }}</dd></div>{% endif %}
+      {% if page.period %}<div><dt>When</dt><dd>{{ page.period }}</dd></div>{% endif %}
+      {% if page.duration %}<div><dt>Duration</dt><dd>{{ page.duration }}</dd></div>{% endif %}
+      {% if page.places %}<div><dt>Places</dt><dd>{{ page.places | join: ", " }}</dd></div>{% endif %}
+    </dl>
+  </header>
+
+  {% if page.cover %}
+  <figure class="wrap article-cover">
+    <img src="{{ page.cover | relative_url }}" alt="{{ page.title }}">
+  </figure>
+  {% endif %}
+
+  <div class="wrap prose">
+    {{ content }}
+  </div>
+</article>

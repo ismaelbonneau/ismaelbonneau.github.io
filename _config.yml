@@ -1,0 +1,40 @@
+title: Ismaël Bonneau
+description: Senior ML engineer & data scientist in the Paris area. Resume, personal projects, travel journal and bicycle trips.
+url: "https://ismaelbonneau.github.io"
+baseurl: ""
+lang: en
+
+author:
+  name: Ismaël Bonneau
+  location: Paris area, France
+  github: ismaelbonneau
+  linkedin: ""        # LinkedIn handle, e.g. "ismael-bonneau" (leave empty to hide)
+  email: ""           # public contact address (leave empty to hide)
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+collections:
+  trips:
+    output: true
+    permalink: /travel/:name/
+  rides:
+    output: true
+    permalink: /bicycle/:name/
+
+defaults:
+  - scope: { path: "", type: trips }
+    values: { layout: trip, section: travel }
+  - scope: { path: "", type: rides }
+    values: { layout: ride, section: bicycle }
+
+exclude:
+  - README.md
+  - claude.md
+  - CLAUDE.md
+  - "profil professionnel.md"
+  - tools
+  - Gemfile
+  - Gemfile.lock
+  - .DS_Store

@@ -1,0 +1,15 @@
+{%- comment -%}
+  Normalises a ride's `gpx` field (a list, or a single file) into `gpx_urls`.
+  Names without a leading "/" are taken relative to the ride's photos_dir.
+  Usage: {% include gpx_urls.html item=page %}
+{%- endcomment -%}
+{%- assign gpx_urls = "" | split: "" -%}
+{%- assign g_in = include.item.gpx -%}
+{%- assign g_list = "" | split: "" -%}
+{%- if g_in.first -%}{%- assign g_list = g_in -%}{%- elsif g_in and g_in.size > 0 -%}{%- assign g_list = g_list | push: g_in -%}{%- endif -%}
+{%- for g in g_list -%}
+  {%- assign lead = g | slice: 0 -%}
+  {%- if lead == "/" or g contains "://" -%}{%- assign full = g -%}{%- else -%}{%- assign full = include.item.photos_dir | append: g -%}{%- endif -%}
+  {%- assign u = full | relative_url -%}
+  {%- assign gpx_urls = gpx_urls | push: u -%}
+{%- endfor -%}

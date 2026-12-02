@@ -1,48 +1,87 @@
-:root {
-  --bg: #ffffff;
-  --fg: #1f2328;
-  --muted: #59636e;
-  --accent: #0969da;
-}
+/* Homeserver pages (OAuth app homepage, privacy policy, terms).
+   Kept as standalone static pages so their URLs never change. */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0d1117;
-    --fg: #e6edf3;
-    --muted: #9198a1;
-    --accent: #4493f8;
-  }
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Instrument+Sans:wght@400;600&display=swap");
+
+:root {
+  color-scheme: light;
+  --paper: #fbf7ef;
+  --ink: #1d2433;
+  --muted: #4f5868;
+  --faint: #8a8f99;
+  --rule: #e9e0cd;
+  --accent: #2f7fd1;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.6;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
+
+.topbar {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 22px 16px 0;
+  font-family: "Bricolage Grotesque", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+}
+.topbar a { text-decoration: none; color: var(--ink); }
 
 main {
   max-width: 42rem;
   margin: 0 auto;
-  padding: 4rem 1.25rem;
+  padding: 3rem 16px 4rem;
 }
 
-h1 { font-size: 2rem; margin: 0 0 0.5rem; }
-h2 { font-size: 1.25rem; margin-top: 2rem; }
+h1, h2 {
+  font-family: "Bricolage Grotesque", Arial, sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
 
-.lead { color: var(--muted); font-size: 1.15rem; margin-top: 0; }
+h1 { font-size: 2.4rem; margin: 0 0 0.5rem; }
+h2 { font-size: 1.3rem; margin: 2.2rem 0 0.6rem; }
 
-a { color: var(--accent); }
+.lead {
+  font-family: "Instrument Sans", Arial, sans-serif;
+  font-size: 0.95rem;
+  color: var(--faint);
+  margin-top: 0;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--accent); }
+
+code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: #fffdf9;
+  border: 1px solid var(--rule);
+  padding: 1px 5px;
+  word-break: break-all;
+}
+
+ul { padding-left: 1.2rem; }
 
 footer {
   margin-top: 3rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--muted);
+  border-top: 1px solid var(--rule);
   color: var(--muted);
   font-size: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
 }
-
-footer a { margin-right: 1rem; }

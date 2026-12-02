@@ -1,265 +1,90 @@
+---
+layout: default
+title: Resume
+description: Ismaël Bonneau, ML engineer and data scientist in the Paris area. NLP, LLMs and machine learning in production.
+---
+<div class="wrap">
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ismaël — Machine Learning Engineer, technology enthusiast and sports enthusiast.">
-    <title>Ismaël — Personal Website</title>
-
-    <style>
-        :root {
-            color-scheme: dark;
-            --background: #10141c;
-            --surface: #1a2230;
-            --text: #e8edf5;
-            --muted: #a3afc2;
-            --accent: #8eb8ff;
-            --border: #2a3546;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            padding: 56px 24px;
-            background: var(--background);
-            color: var(--text);
-            font-family: system-ui, -apple-system, sans-serif;
-            line-height: 1.7;
-        }
-
-        main {
-            max-width: 850px;
-            margin: 0 auto;
-        }
-
-        .eyebrow {
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            font-size: 0.78rem;
-            font-weight: 700;
-        }
-
-        h1 {
-            font-size: clamp(2.6rem, 7vw, 4rem);
-            line-height: 1.1;
-            margin: 12px 0 20px;
-        }
-
-        h2 {
-            font-size: 1.4rem;
-            margin-top: 52px;
-            margin-bottom: 18px;
-        }
-
-        p {
-            color: var(--muted);
-        }
-
-        .hero {
-            display: flex;
-            align-items: center;
-            gap: 42px;
-            margin: 32px 0 44px;
-        }
-
-        .hero-content {
-            flex: 1;
-        }
-
-        .hero-image {
-            width: 210px;
-            height: 250px;
-            flex-shrink: 0;
-            object-fit: cover;
-            border-radius: 18px;
-            border: 1px solid var(--border);
-        }
-
-        .intro {
-            font-size: 1.12rem;
-            max-width: 610px;
-        }
-
-        .interests {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
-            margin-top: 22px;
-        }
-
-        .interest {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 22px;
-        }
-
-        .interest h3 {
-            margin: 0 0 10px;
-            font-size: 1.05rem;
-        }
-
-        .interest p {
-            margin: 0;
-            font-size: 0.94rem;
-        }
-
-        .closing {
-            font-size: 1.05rem;
-        }
-
-        footer {
-            margin-top: 64px;
-            padding-top: 22px;
-            border-top: 1px solid var(--border);
-            color: var(--muted);
-            font-size: 0.85rem;
-        }
-
-        a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        @media (max-width: 600px) {
-            body {
-                padding: 32px 20px;
-            }
-
-            .hero {
-                flex-direction: column-reverse;
-                align-items: flex-start;
-                gap: 24px;
-            }
-
-            .hero-image {
-                width: 160px;
-                height: 190px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-<main>
-    <span class="eyebrow">Personal website · Projects & interests</span>
-
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Hello, I'm Ismaël.</h1>
-
-            <p class="intro">
-                I'm a Machine Learning Engineer working at the intersection
-                of software engineering, data science and artificial
-                intelligence. I enjoy designing, building and deploying
-                machine learning systems, with a particular interest in
-                natural language processing.
-            </p>
-
-            <p>
-                Beyond work, I'm curious about technology in all its forms,
-                passionate about sports and always looking for something
-                new to learn, build or improve.
-            </p>
-        </div>
-
-        <img
-            class="hero-image"
-            src="assets/profile.jpg"
-            alt="Portrait of Ismaël"
-        >
-    </section>
-
-    <h2>What I do</h2>
-
-    <p>
-        My work focuses on Machine Learning Engineering, from experimentation
-        and model development to production deployment and maintenance.
-        I particularly enjoy NLP, model evaluation, data pipelines and
-        the engineering challenges involved in making AI systems reliable,
-        efficient and useful in real-world applications.
-    </p>
-
-    <p>
-        I like working across the entire lifecycle of a machine learning
-        project: understanding a problem, exploring solutions, writing
-        maintainable code and turning prototypes into robust systems.
-    </p>
-
-    <h2>Beyond work</h2>
-
-    <div class="interests">
-        <section class="interest">
-            <h3>💻 Technology & Engineering</h3>
-            <p>
-                Linux, Python, open-source software, Docker, self-hosting,
-                infrastructure and automation. I enjoy understanding
-                how things work and building my own tools and systems.
-            </p>
-        </section>
-
-        <section class="interest">
-            <h3>🛠️ Personal Projects</h3>
-            <p>
-                Homelab experiments, automation, media libraries and
-                software projects. A good excuse to learn something
-                new and solve an interesting problem.
-            </p>
-        </section>
-
-        <section class="interest">
-            <h3>🏃 Sports & Performance</h3>
-            <p>
-                Sport is a big part of my life. From athletics and running
-                to discovering other disciplines, I enjoy training,
-                pushing my limits and exploring the science of performance.
-            </p>
-        </section>
-
-        <section class="interest">
-          <h3>📷 Photography</h3>
-          <p>
-              I love photography as both an artistic practice and a
-              technical discipline. Composition, light, perspective,
-              optics and image processing are all part of what makes
-              capturing and creating an image so fascinating.
-          </p>
-        </section>
-
-        <section class="interest">
-          <h3>🎬 Cinema</h3>
-          <p>
-              A passion for cinema in all its forms, from discovering remarkable films to exploring the craft behind them.
-          </p>
-        </section>
-
+  <section class="hero">
+    <div>
+      <p class="hello">Hi, I'm</p>
+      <h1>Ismaël Bonneau</h1>
+      <p class="pitch">ML engineer and <mark>curious tinkerer</mark>. I like taking things apart, understanding how they work and building my own.</p>
+      <p class="sub">Five years of building machine-learning systems that actually ship, mostly around language: NLP, and now LLMs. The rest of the time: a self-hosted home server, side projects, a camera, and long rides on a bike. Based in the Paris area.</p>
+      <div class="hero-links no-print">
+        {% if site.author.email != "" %}<a class="btn primary" href="mailto:{{ site.author.email }}">Get in touch</a>{% endif %}
+        {% if site.author.linkedin != "" %}<a class="btn{% if site.author.email == "" %} primary{% endif %}" href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>{% endif %}
+        {% if site.author.github != "" %}<a class="btn" href="https://github.com/{{ site.author.github }}">GitHub</a>{% endif %}
+        <button class="btn" type="button" onclick="window.print()">Save as PDF</button>
+      </div>
     </div>
+    <div class="hero-photo">
+      <img src="{{ '/assets/profile.jpg' | relative_url }}" alt="Portrait of Ismaël Bonneau" width="440" height="440">
+    </div>
+  </section>
 
-    <h2>Curiosity drives everything</h2>
+  <section class="numbers">
+    <div class="number"><strong>5 yrs</strong><span>of machine learning in production</span></div>
+    <div class="number"><strong>NLP</strong><span>language is my favourite kind of data</span></div>
+    <div class="number"><strong>LLMs</strong><span>fine-tuned to turn text into structured data</span></div>
+  </section>
 
-    <p class="closing">
-        Whether it's engineering a machine learning system, exploring
-        a new technology, preparing for a sporting challenge or building
-        something at home, I enjoy the process as much as the result.
-        I'm always curious about what comes next.
-    </p>
+  <section class="block">
+    <h2>What I do</h2>
+    <div class="focus">
+      <article>
+        <div class="icon" aria-hidden="true">✦</div>
+        <h3>Language &amp; LLMs</h3>
+        <p>Fine-tuning LLMs and transformers to turn raw text into structured information: entities, relations, classification. Synthetic data, self-hosted serving.</p>
+      </article>
+      <article>
+        <div class="icon" aria-hidden="true">⚙</div>
+        <h3>From notebook to production</h3>
+        <p>Packaging, optimising and deploying models that hold up in real conditions, including on-premise and offline environments. GPU, ONNX, Docker, Kubernetes.</p>
+      </article>
+      <article>
+        <div class="icon" aria-hidden="true">◎</div>
+        <h3>Data &amp; evaluation</h3>
+        <p>Building and versioning datasets, annotation tooling, and honest evaluation with error analysis. Comfortable with multilingual text.</p>
+      </article>
+    </div>
+  </section>
 
-    <footer>
-        A personal space for projects, experiments and interests.
-        <br>
-        <a href="/privacy/homeserver-security-alerts.html">
-            Privacy policy
-        </a>
-    </footer>
-</main>
-</body>
-</html>
+  <section class="block">
+    <h2>Path</h2>
+    <div class="path">
+      <div class="path-item">
+        <span class="when">2022 – now</span>
+        <div>
+          <h3>Senior ML Engineer &amp; Data Scientist · OPPSCIENCE</h3>
+          <p>NLP and LLM-based information extraction, from research to production.</p>
+        </div>
+      </div>
+      <div class="path-item">
+        <span class="when">MSc</span>
+        <div>
+          <h3>Machine Learning · Sorbonne Université</h3>
+          <p>Master DAC, Data, Learning and Knowledge (now MIND). BSc in Computer Science.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Toolbox</h2>
+    <ul class="chips">
+      <li class="hot">Python</li><li class="hot">PyTorch</li><li class="hot">Hugging Face</li><li class="hot">LLM fine-tuning</li><li class="hot">vLLM</li>
+      <li>NER &amp; relation extraction</li><li>ONNX</li><li>CUDA</li><li>MLflow</li><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>Java / Spring</li><li>TypeScript</li>
+    </ul>
+  </section>
+
+  <section class="block no-print">
+    <h2>Off the clock</h2>
+    <div class="explore">
+      <a href="{{ '/projects/' | relative_url }}"><strong>Projects</strong><span>Self-hosting and side projects</span><span class="arrow">→</span></a>
+      <a href="{{ '/travel/' | relative_url }}"><strong>Travel</strong><span>Trips and photographs</span><span class="arrow">→</span></a>
+      <a href="{{ '/bicycle/' | relative_url }}"><strong>Bicycle trips</strong><span>Lille → Amsterdam, the whole Seine…</span><span class="arrow">→</span></a>
+    </div>
+  </section>
+
+</div>

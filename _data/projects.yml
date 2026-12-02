@@ -1,0 +1,32 @@
+# Personal projects shown on /projects/.
+# Add an entry per project. Only "title" and "summary" are required.
+#
+# - title: Project name
+#   period: "2026"
+#   summary: >
+#     One or two sentences: what it is, what it does.
+#   tags: [Python, Docker]
+#   links:
+#     - { label: "Source", url: "https://github.com/..." }
+
+- title: Homeserver
+  period: "2026 · ongoing"
+  summary: >
+    A self-hosted home server for my own services. A small private utility sends its
+    automated security and maintenance notifications by email through the Gmail API,
+    with OAuth 2.0 and a send-only scope.
+  tags: [Linux, Docker, Self-hosting, Gmail API, OAuth 2.0]
+  links:
+    - { label: "Project page", url: "/projects/homeserver/homeserver.html" }
+    - { label: "Privacy policy", url: "/projects/homeserver/privacy.html" }
+    - { label: "Terms of service", url: "/projects/homeserver/terms.html" }
+
+- title: This website
+  period: "2026"
+  summary: >
+    Resume, travel journal and bicycle trips, built with Jekyll and served by GitHub Pages.
+    Ride pages read GPX files in the browser to draw the route on a map, compute distance
+    and climbing, and plot an elevation profile linked to the map.
+  tags: [Jekyll, Leaflet, JavaScript, GPX]
+  links:
+    - { label: "Source", url: "https://github.com/ismaelbonneau/ismaelbonneau.github.io" }

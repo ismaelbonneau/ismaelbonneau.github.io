@@ -1,0 +1,18 @@
+{%- comment -%}
+  Collects the image files found in a folder into `photos`.
+  Usage: {% include photos.html dir="/assets/travel/Espagne/" %}
+  The folder must start and end with "/".
+{%- endcomment -%}
+{%- assign photos = "" | split: "" -%}
+{%- if include.dir and include.dir != "" -%}
+  {%- for f in site.static_files -%}
+    {%- assign parent = f.path | remove: f.name -%}
+    {%- if parent == include.dir -%}
+      {%- assign ext = f.extname | downcase -%}
+      {%- if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" or ext == ".avif" -%}
+        {%- assign photos = photos | push: f -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign photos = photos | sort: "name" -%}
+{%- endif -%}

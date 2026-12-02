@@ -1,0 +1,46 @@
+---
+layout: default
+title: Bicycle trips
+section: bicycle
+description: Long-distance bicycle trips by Ismaël Bonneau, with routes, maps and photographs.
+ride_sketches: true
+---
+<div class="wrap">
+  <header class="page-intro">
+    <span class="pill">Bicycle trips</span>
+    <h1>Across the map, by bike</h1>
+    <p>Multi-day rides with everything on the bike. Each trip has its route, the elevation profile, a few words and photographs.</p>
+  </header>
+
+  {% assign rides = site.rides | sort: "date", "first" | reverse %}
+  {% if rides.size > 0 %}
+  <div class="card-grid">
+    {% for r in rides %}
+    {% include cover.html item=r %}
+    {% include gpx_urls.html item=r %}
+    <a class="card" href="{{ r.url | relative_url }}">
+      <div class="card-media">
+        {% if gpx_urls.size > 0 %}
+        <svg class="route-sketch" data-gpx='{{ gpx_urls | jsonify }}' viewBox="0 0 200 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+        {% elsif cover_url %}
+        <img src="{{ cover_url | relative_url }}" alt="" loading="lazy">
+        {% else %}
+        <span class="card-placeholder">{{ r.from }} → {{ r.to }}</span>
+        {% endif %}
+      </div>
+      <div class="card-body">
+        <span class="card-meta">
+          {%- if r.distance_km %}{{ r.distance_km }} km{% elsif gpx_urls.size > 0 %}<span data-km></span>{% endif -%}
+          {%- if r.days %} · {{ r.days }} day{% if r.days > 1 %}s{% endif %}{% endif -%}
+          {%- if r.period %} · {{ r.period }}{% endif -%}
+        </span>
+        <h2>{{ r.title }}</h2>
+        {% if r.summary %}<p>{{ r.summary }}</p>{% endif %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-note">First rides coming soon.</p>
+  {% endif %}
+</div>

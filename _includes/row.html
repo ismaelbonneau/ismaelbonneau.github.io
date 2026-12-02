@@ -1,0 +1,10 @@
+{%- comment -%}
+  A row of 1 to 4 photos inside a story, side by side.
+  Usage in a trip or ride .md file:
+    {% include row.html photos="IMG_0012.jpg" %}
+    {% include row.html photos="IMG_0013.jpg, IMG_0014.jpg" caption="Bukhara at dusk" %}
+  File names are relative to the page's photos_dir (or start with "/").
+{%- endcomment -%}
+{%- assign names = include.photos | split: "," -%}
+{%- assign n = names.size -%}
+<div class="photo-row n{{ n }}"><div class="photos">{%- for raw in names -%}{%- assign name = raw | strip -%}{%- assign lead = name | slice: 0 -%}{%- if lead == "/" -%}{%- assign src = name -%}{%- else -%}{%- assign src = page.photos_dir | append: name -%}{%- endif -%}<figure><img src="{{ src | relative_url }}" alt="{{ include.alt | default: include.caption | default: page.title | escape }}" loading="lazy" decoding="async"></figure>{%- endfor -%}</div>{%- if include.caption -%}<p class="row-caption">{{ include.caption }}</p>{%- endif -%}</div>
