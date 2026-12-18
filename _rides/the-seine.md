@@ -75,7 +75,7 @@ On suit d'abord la route du Champagne, puis la route du Crémant. Les vignobles 
 
 {% include row.html photos="IMG_3750.JPEG, IMG_3765.JPEG, IMG_3788.JPEG" caption="Route du Champagne" %}
 
-{% include mosaic.html big="IMG_3825.JPEG" stack="IMG_3829.JPEG, IMG_3974.JPEG" caption="Route du Crémant" %}
+{% include mosaic.html big="IMG_3974.JPEG" stack="IMG_3829.JPEG, IMG_3825.JPEG" caption="Route du Crémant" %}
 
 Depuis Troyes, on s'efforce de coller à la Seine, qui ressemble de plus en plus à un ruisseau. Châtillon-sur-Seine, Sainte-Colombe-sur-Seine, Mussy-sur-Seine : à force de croiser ces panneaux, on se croirait presque encore en banlieue parisienne. La source n'est plus très loin… Ça grimpe doucement mais sans arrêt depuis Troyes, et on commence à le sentir !
 
