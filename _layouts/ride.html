@@ -1,47 +1,46 @@
 ---
 layout: default
 ---
-{%- include cover.html item=page -%}
 {%- include gpx_urls.html item=page -%}
 <article>
   <header class="wrap article-head">
-    <a class="back" href="{{ '/bicycle/' | relative_url }}">← All bicycle trips</a>
+    <a class="back" href="{{ '/bicycle/' | relative_url }}">← Tous les voyages à vélo</a>
     <h1>{{ page.title }}</h1>
     {% if page.summary %}<p class="dek">{{ page.summary }}</p>{% endif %}
-    <dl class="facts">
+    <dl class="figures">
       {% if gpx_urls.size > 0 or page.distance_km %}
-      <div><dt>Distance</dt><dd data-stat="distance">{% if page.distance_km %}{{ page.distance_km }} km{% else %}…{% endif %}</dd></div>
+      <div><dt>km</dt><dd data-stat="distance">{% if page.distance_km %}{{ page.distance_km }}{% else %}…{% endif %}</dd></div>
       {% endif %}
-      {% if page.from and page.to %}<div><dt>Route</dt><dd>{{ page.from }} → {{ page.to }}</dd></div>{% endif %}
-      {% if page.days %}<div><dt>Days</dt><dd>{{ page.days }}</dd></div>{% endif %}
+      {% if page.days %}<div><dt>jour{% if page.days > 1 %}s{% endif %}</dt><dd>{{ page.days }}</dd></div>{% endif %}
       {% if gpx_urls.size > 0 or page.elevation_m %}
-      <div><dt>Climbing</dt><dd data-stat="gain">{% if page.elevation_m %}{{ page.elevation_m }} m{% else %}…{% endif %}</dd></div>
+      <div><dt class="pre">D+</dt><dd data-stat="gain">{% if page.elevation_m %}{{ page.elevation_m }}{% else %}…{% endif %}</dd><dt>m</dt></div>
       {% endif %}
-      {% if page.period %}<div><dt>When</dt><dd>{{ page.period }}</dd></div>{% endif %}
+      {% if page.period %}<div><dt class="vh">Période</dt><dd>{{ page.period }}</dd></div>{% endif %}
+      {% if page.from and page.to %}<div class="route"><dt class="vh">Itinéraire</dt><dd>{{ page.from }} → {{ page.to }}</dd></div>{% endif %}
     </dl>
   </header>
 
   {% if gpx_urls.size > 0 %}
-  <section class="wrap">
-    <div class="ride-map" id="ride-map" data-gpx='{{ gpx_urls | jsonify }}'
-         {% if page.distance_km %}data-fixed-distance{% endif %}
-         {% if page.elevation_m %}data-fixed-gain{% endif %}></div>
-    <ul class="stages" id="stages"></ul>
-    <div class="elevation" id="elevation" aria-label="Elevation profile"></div>
+  <section class="wrap itinerary" aria-label="Itinéraire">
+    <div style="position:relative">
+      <div class="ride-map" id="ride-map" data-gpx='{{ gpx_urls | jsonify }}'
+           {% if page.distance_km %}data-fixed-distance{% endif %}
+           {% if page.elevation_m %}data-fixed-gain{% endif %}></div>
+    </div>
+    <div class="elevation" id="elevation" aria-label="Profil d'altitude"></div>
+    <ol class="stages" id="stages" aria-label="Étapes"></ol>
   </section>
   {% elsif page.cover %}
-  <figure class="wrap article-cover">
-    <img src="{{ page.cover | relative_url }}" alt="{{ page.title }}">
-  </figure>
+  <div class="article-cover wrap">{% include pic.html name=page.cover sizes="(max-width: 1180px) 100vw, 1120px" alt=page.title %}</div>
   {% endif %}
 
-  <div class="wrap prose" style="margin-top: 56px">
+  <div class="wrap prose">
     {{ content }}
   </div>
 
   {% if page.strava_activities and page.strava_activities.size > 0 %}
   <section class="wrap">
-    <div class="section-title"><h2>On Strava</h2></div>
+    <div class="section-title"><h2>Sur Strava</h2></div>
     <div class="strava">
       {% for id in page.strava_activities %}
       <div class="strava-embed-placeholder" data-embed-type="activity" data-embed-id="{{ id }}" data-style="standard"></div>
@@ -50,4 +49,12 @@ layout: default
     <script src="https://strava-embeds.com/embed.js" defer></script>
   </section>
   {% endif %}
+
+  {%- assign rides = site.rides | sort: "date" -%}
+  {%- for r in rides -%}{%- if r.url == page.url -%}{%- assign i = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+  {%- assign prev_i = i | minus: 1 -%}{%- assign next_i = i | plus: 1 -%}
+  <nav class="wrap pager" aria-label="Autres voyages">
+    {% if prev_i >= 0 %}{% assign r = rides[prev_i] %}<a href="{{ r.url | relative_url }}"><span>Voyage précédent</span>{{ r.title }}</a>{% else %}<span></span>{% endif %}
+    {% if next_i < rides.size %}{% assign r = rides[next_i] %}<a class="next" href="{{ r.url | relative_url }}"><span>Voyage suivant</span>{{ r.title }}</a>{% endif %}
+  </nav>
 </article>

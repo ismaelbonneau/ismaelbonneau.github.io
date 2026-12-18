@@ -1,46 +1,52 @@
 ---
 layout: default
-title: Bicycle trips
+title: Voyages à vélo
 section: bicycle
-description: Long-distance bicycle trips by Ismaël Bonneau, with routes, maps and photographs.
-ride_sketches: true
+lang: fr
+leaflet: true
+ride_js: true
+description: Voyages à vélo au long cours d'Ismaël Bonneau, avec tracés, cartes et photos.
 ---
+{%- assign rides = site.rides | sort: "date" | reverse -%}
 <div class="wrap">
-  <header class="page-intro">
-    <span class="pill">Bicycle trips</span>
-    <h1>Across the map, by bike</h1>
-    <p>Multi-day rides with everything on the bike. Each trip has its route, the elevation profile, a few words and photographs.</p>
+  <header class="list-head">
+    <h1>Voyages à vélo</h1>
+    <p>Des voyages de plusieurs jours, avec mon fidèle Triban RC520.</p>
   </header>
 
-  {% assign rides = site.rides | sort: "date", "first" | reverse %}
+  {%- comment -%} Trip colour: `color:` in the ride front matter; otherwise this palette (STAGE_COLORS in assets/js/ride.js) by position. {%- endcomment -%}
+  {%- assign palette = "#e0412b,#2366c9,#0f8a5f,#e8a200,#1d3d6b,#f07b1a,#0f9aa0,#9a5b34,#7c9a1a,#c99a00" | split: "," -%}
+  {%- capture all_rides -%}[{%- for r in rides -%}{%- include gpx_urls.html item=r -%}{%- assign st = site.data.rides[r.slug] -%}{%- assign ci = forloop.index0 | modulo: palette.size -%}{%- assign rc = r.color | default: palette[ci] -%}{"url":{{ r.url | relative_url | jsonify }},"title":{{ r.title | jsonify }},"color":{{ rc | jsonify }},"bounds":{% if st.bounds %}{{ st.bounds | jsonify }}{% else %}null{% endif %},"gpx":{{ gpx_urls | jsonify }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]{%- endcapture -%}
   {% if rides.size > 0 %}
-  <div class="card-grid">
+  <div class="ride-map overview-map" id="rides-map" data-rides='{{ all_rides | strip }}' role="region" aria-label="Carte de tous les voyages (la liste des voyages suit)"></div>
+  <p class="overview-legend" id="rides-legend">
+    {%- for r in rides -%}{%- assign ci = forloop.index0 | modulo: palette.size -%}{%- assign rc = r.color | default: palette[ci] -%}
+    <a href="{{ r.url | relative_url }}" data-i="{{ forloop.index0 }}" style="--c:{{ rc }}"><i></i>{{ r.title }}</a>
+    {%- endfor -%}
+  </p>
+  <p class="map-note" id="rides-map-note" hidden></p>
+  {% endif %}
+
+  <div class="story-list">
     {% for r in rides %}
-    {% include cover.html item=r %}
-    {% include gpx_urls.html item=r %}
-    <a class="card" href="{{ r.url | relative_url }}">
-      <div class="card-media">
-        {% if gpx_urls.size > 0 %}
-        <svg class="route-sketch" data-gpx='{{ gpx_urls | jsonify }}' viewBox="0 0 200 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
-        {% elsif cover_url %}
-        <img src="{{ cover_url | relative_url }}" alt="" loading="lazy">
-        {% else %}
-        <span class="card-placeholder">{{ r.from }} → {{ r.to }}</span>
-        {% endif %}
-      </div>
-      <div class="card-body">
-        <span class="card-meta">
-          {%- if r.distance_km %}{{ r.distance_km }} km{% elsif gpx_urls.size > 0 %}<span data-km></span>{% endif -%}
-          {%- if r.days %} · {{ r.days }} day{% if r.days > 1 %}s{% endif %}{% endif -%}
-          {%- if r.period %} · {{ r.period }}{% endif -%}
-        </span>
-        <h2>{{ r.title }}</h2>
+    {%- include cover.html item=r -%}
+    {%- assign ci = forloop.index0 | modulo: palette.size -%}{%- assign rc = r.color | default: palette[ci] -%}
+    <article class="story-item{% unless cover_url %} no-photo{% endunless %}" data-ride data-i="{{ forloop.index0 }}" style="--c:{{ rc }}">
+      <div class="story-text">
+        <h2><a href="{{ r.url | relative_url }}">{{ r.title }}</a></h2>
+        <dl class="figures">
+          {%- assign km = site.data.rides[r.slug].distance_km | default: r.distance_km -%}
+          {% if km %}{%- assign km_k = km | divided_by: 1000 -%}{%- assign km_r = km | modulo: 1000 | prepend: "00" | slice: -3, 3 -%}<div><dt>km</dt><dd>{% if km_k > 0 %}{{ km_k }}&#8239;{{ km_r }}{% else %}{{ km }}{% endif %}</dd></div>{% endif %}
+          {% if r.days %}<div><dt>jour{% if r.days > 1 %}s{% endif %}</dt><dd>{{ r.days }}</dd></div>{% endif %}
+          {% if r.period %}<div><dt class="vh">Période</dt><dd class="period">{{ r.period }}</dd></div>{% endif %}
+        </dl>
         {% if r.summary %}<p>{{ r.summary }}</p>{% endif %}
       </div>
-    </a>
+      {% if cover_url %}
+      <div class="story-photo">{% include pic.html name=cover_url href=r.url duplicate_link=true sizes="(max-width: 700px) 100vw, 700px" alt=r.title %}</div>
+      {% endif %}
+    </article>
     {% endfor %}
   </div>
-  {% else %}
-  <p class="empty-note">First rides coming soon.</p>
-  {% endif %}
+  {% if rides.size == 0 %}<p class="empty-note">Les premiers voyages arrivent bientôt.</p>{% endif %}
 </div>

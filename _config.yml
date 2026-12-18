@@ -25,9 +25,9 @@ collections:
 
 defaults:
   - scope: { path: "", type: trips }
-    values: { layout: trip, section: travel }
+    values: { layout: trip, section: travel, lang: fr }
   - scope: { path: "", type: rides }
-    values: { layout: ride, section: bicycle }
+    values: { layout: ride, section: bicycle, lang: fr }
 
 exclude:
   - README.md
@@ -38,3 +38,5 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - .DS_Store
+  - PRODUCT.md
+  - DESIGN.md

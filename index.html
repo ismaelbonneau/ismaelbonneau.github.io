@@ -3,87 +3,84 @@ layout: default
 title: Resume
 description: Ismaël Bonneau, ML engineer and data scientist in the Paris area. NLP, LLMs and machine learning in production.
 ---
-<div class="wrap">
+<div class="wrap cv">
 
-  <section class="hero">
-    <div>
-      <p class="hello">Hi, I'm</p>
+  <header class="cv-head">
+    <div class="cv-intro">
       <h1>Ismaël Bonneau</h1>
-      <p class="pitch">ML engineer and <mark>curious tinkerer</mark>. I like taking things apart, understanding how they work and building my own.</p>
-      <p class="sub">Five years of building machine-learning systems that actually ship, mostly around language: NLP, and now LLMs. The rest of the time: a self-hosted home server, side projects, a camera, and long rides on a bike. Based in the Paris area.</p>
-      <div class="hero-links no-print">
-        {% if site.author.email != "" %}<a class="btn primary" href="mailto:{{ site.author.email }}">Get in touch</a>{% endif %}
-        {% if site.author.linkedin != "" %}<a class="btn{% if site.author.email == "" %} primary{% endif %}" href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>{% endif %}
-        {% if site.author.github != "" %}<a class="btn" href="https://github.com/{{ site.author.github }}">GitHub</a>{% endif %}
-        <button class="btn" type="button" onclick="window.print()">Save as PDF</button>
-      </div>
+      <p class="pitch">ML engineer and curious tinkerer. I like taking things apart, understanding how they work and building my own.</p>
+      <p class="sub">Five years of building machine-learning systems that actually ship, mostly around language: NLP, and now LLMs. The rest of the time: a self-hosted home server, side projects, a camera, and long rides on a bike.</p>
+      <p class="print-only">ismaelbonneau.github.io · github.com/{{ site.author.github }}{% if site.author.email != "" %} · {{ site.author.email }}{% endif %}{% if site.author.linkedin != "" %} · linkedin.com/in/{{ site.author.linkedin }}{% endif %}</p>
+      <p class="contact no-print">
+        {% if site.author.email != "" %}<a href="mailto:{{ site.author.email }}">Email</a>{% endif %}
+        {% if site.author.linkedin != "" %}<a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>{% endif %}
+        {% if site.author.github != "" %}<a href="https://github.com/{{ site.author.github }}">GitHub</a>{% endif %}
+        <button class="linkish" type="button" onclick="window.print()">Save as PDF</button>
+      </p>
     </div>
-    <div class="hero-photo">
-      <img src="{{ '/assets/profile.jpg' | relative_url }}" alt="Portrait of Ismaël Bonneau" width="440" height="440">
-    </div>
-  </section>
+    <figure class="portrait">
+      <img src="{{ '/assets/img/profile-800.jpg' | relative_url }}"
+           srcset="{{ '/assets/img/profile-400.jpg' | relative_url }} 400w, {{ '/assets/img/profile-800.jpg' | relative_url }} 800w"
+           sizes="(max-width: 700px) 140px, 300px" width="1989" height="2385" alt="Portrait of Ismaël Bonneau">
+    </figure>
+  </header>
 
-  <section class="numbers">
-    <div class="number"><strong>5 yrs</strong><span>of machine learning in production</span></div>
-    <div class="number"><strong>NLP</strong><span>language is my favourite kind of data</span></div>
-    <div class="number"><strong>LLMs</strong><span>fine-tuned to turn text into structured data</span></div>
-  </section>
+  <dl class="figures cv-figures">
+    <div><dt>years of ML in production</dt><dd>5</dd></div>
+    <div class="route"><dt class="vh">Current role</dt><dd>Senior ML Engineer, OPPSCIENCE</dd></div>
+    <div class="route"><dt class="vh">Location</dt><dd>{{ site.author.location }}</dd></div>
+  </dl>
 
-  <section class="block">
+  <section class="cv-section">
     <h2>What I do</h2>
-    <div class="focus">
-      <article>
-        <div class="icon" aria-hidden="true">✦</div>
+    <div class="cv-rows">
+      <div class="cv-row">
         <h3>Language &amp; LLMs</h3>
         <p>Fine-tuning LLMs and transformers to turn raw text into structured information: entities, relations, classification. Synthetic data, self-hosted serving.</p>
-      </article>
-      <article>
-        <div class="icon" aria-hidden="true">⚙</div>
+      </div>
+      <div class="cv-row">
         <h3>From notebook to production</h3>
         <p>Packaging, optimising and deploying models that hold up in real conditions, including on-premise and offline environments. GPU, ONNX, Docker, Kubernetes.</p>
-      </article>
-      <article>
-        <div class="icon" aria-hidden="true">◎</div>
+      </div>
+      <div class="cv-row">
         <h3>Data &amp; evaluation</h3>
         <p>Building and versioning datasets, annotation tooling, and honest evaluation with error analysis. Comfortable with multilingual text.</p>
-      </article>
+      </div>
     </div>
   </section>
 
-  <section class="block">
+  <section class="cv-section">
     <h2>Path</h2>
-    <div class="path">
-      <div class="path-item">
-        <span class="when">2022 – now</span>
-        <div>
-          <h3>Senior ML Engineer &amp; Data Scientist · OPPSCIENCE</h3>
-          <p>NLP and LLM-based information extraction, from research to production.</p>
-        </div>
+    <div class="cv-rows">
+      <div class="cv-row">
+        <h3>Senior ML Engineer &amp; Data Scientist <span>OPPSCIENCE</span></h3>
+        <p><span class="when">2022 – now</span> NLP and LLM-based information extraction, from research to production.</p>
       </div>
-      <div class="path-item">
-        <span class="when">MSc</span>
-        <div>
-          <h3>Machine Learning · Sorbonne Université</h3>
-          <p>Master DAC, Data, Learning and Knowledge (now MIND). BSc in Computer Science.</p>
-        </div>
+      <div class="cv-row">
+        <h3>MSc Machine Learning <span>Sorbonne Université</span></h3>
+        <p>Master DAC: Data, Learning and Knowledge (now MIND). BSc in Computer Science.</p>
       </div>
     </div>
   </section>
 
-  <section class="block">
+  <section class="cv-section">
     <h2>Toolbox</h2>
-    <ul class="chips">
-      <li class="hot">Python</li><li class="hot">PyTorch</li><li class="hot">Hugging Face</li><li class="hot">LLM fine-tuning</li><li class="hot">vLLM</li>
-      <li>NER &amp; relation extraction</li><li>ONNX</li><li>CUDA</li><li>MLflow</li><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>Java / Spring</li><li>TypeScript</li>
-    </ul>
+    <div class="cv-rows">
+      <div class="cv-row">
+        <h3>Every day</h3>
+        <p>Python, PyTorch, Hugging Face, LLM fine-tuning, vLLM</p>
+      </div>
+      <div class="cv-row">
+        <h3>Also</h3>
+        <p>NER &amp; relation extraction, ONNX, CUDA, MLflow, Docker, Kubernetes, Helm, Java / Spring, TypeScript</p>
+      </div>
+    </div>
   </section>
 
-  <section class="block no-print">
+  <section class="cv-section no-print">
     <h2>Off the clock</h2>
-    <div class="explore">
-      <a href="{{ '/projects/' | relative_url }}"><strong>Projects</strong><span>Self-hosting and side projects</span><span class="arrow">→</span></a>
-      <a href="{{ '/travel/' | relative_url }}"><strong>Travel</strong><span>Trips and photographs</span><span class="arrow">→</span></a>
-      <a href="{{ '/bicycle/' | relative_url }}"><strong>Bicycle trips</strong><span>Lille → Amsterdam, the whole Seine…</span><span class="arrow">→</span></a>
+    <div class="cv-rows">
+      <p class="cv-lead">Side projects and self-hosting in <a href="{{ '/projects/' | relative_url }}">Projects</a>, trips in <a href="{{ '/travel/' | relative_url }}">Travel</a>, and long rides, written up day by day in <a href="{{ '/bicycle/' | relative_url }}">Bicycle trips</a>.</p>
     </div>
   </section>
 

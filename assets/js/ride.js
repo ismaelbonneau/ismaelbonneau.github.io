@@ -1,9 +1,10 @@
 // GPX handling for bicycle trips:
 //  - #ride-map[data-gpx]  : OpenStreetMap map, one colour per stage, stats, stage list,
 //                           elevation profile linked to the map
-//  - svg.route-sketch      : route outline on listing cards (+ total distance in [data-km])
+//  - #rides-map[data-rides] : all trips on one map (bicycle list page); legend is rendered by Liquid
 (function () {
-  var STAGE_COLORS = ["#ef5b3c", "#2f7fd1", "#12897c", "#e09a00", "#5c9e3f", "#1d2433"];
+  var STAGE_COLORS = ["#e0412b", "#2366c9", "#0f8a5f", "#e8a200", "#1d3d6b", "#f07b1a", "#0f9aa0", "#9a5b34", "#7c9a1a", "#c99a00"];
+  var INK = "#16191c";
 
   function parseGpx(text) {
     var doc = new DOMParser().parseFromString(text, "application/xml");
@@ -32,14 +33,19 @@
     };
   }
 
-  function loadTracks(urls) {
-    return Promise.all(urls.map(function (u) {
-      return fetch(u).then(function (r) {
+  // One request per file, shared by every caller on the page.
+  var gpxCache = {};
+  function loadTrack(u) {
+    if (!gpxCache[u]) {
+      gpxCache[u] = fetch(u).then(function (r) {
         if (!r.ok) throw new Error(u + ": " + r.status);
         return r.text();
       }).then(parseGpx);
-    }));
+      gpxCache[u].catch(function () { delete gpxCache[u]; });
+    }
+    return gpxCache[u];
   }
+  function loadTracks(urls) { return Promise.all(urls.map(loadTrack)); }
 
   function haversine(a, b) {
     var R = 6371008.8, k = Math.PI / 180;
@@ -77,7 +83,7 @@
     };
   }
 
-  function fmt(n) { return Math.round(n).toLocaleString("en-GB"); }
+  function fmt(n) { return Math.round(n).toLocaleString("fr-FR"); }
 
   // ---------- full map ----------
 
@@ -85,7 +91,16 @@
     var urls = JSON.parse(el.getAttribute("data-gpx"));
     if (!urls.length || typeof L === "undefined") return;
 
-    var map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25, tap: false });
+    // On touch screens one finger scrolls the page; the map pans only after a tap on it.
+    var touch = window.matchMedia("(pointer: coarse)").matches;
+    var map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25, tap: false, dragging: !touch });
+    if (touch) {
+      var hint = document.createElement("div");
+      hint.className = "map-hint";
+      hint.textContent = "Touchez la carte pour la déplacer";
+      el.parentNode.appendChild(hint);
+      map.once("click", function () { map.dragging.enable(); hint.remove(); });
+    }
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       maxZoom: 19
@@ -109,40 +124,50 @@
       var first = tracks[0].pts[0];
       var lastPts = tracks[tracks.length - 1].pts;
       var last = lastPts[lastPts.length - 1];
-      var dot = { radius: 7, color: "#1d2433", weight: 3, fillColor: "#ffffff", fillOpacity: 1 };
-      L.circleMarker([first.lat, first.lon], dot).addTo(map).bindTooltip("Start");
-      L.circleMarker([last.lat, last.lon], L.extend({}, dot, { fillColor: "#1d2433" })).addTo(map).bindTooltip("Finish");
+      var dot = { radius: 7, color: INK, weight: 3, fillColor: "#ffffff", fillOpacity: 1 };
+      L.circleMarker([first.lat, first.lon], dot).addTo(map).bindTooltip("Départ");
+      L.circleMarker([last.lat, last.lon], L.extend({}, dot, { fillColor: INK })).addTo(map).bindTooltip("Arrivée");
       map.fitBounds(bounds, { padding: [24, 24] });
 
       var distEl = document.querySelector('[data-stat="distance"]');
       var gainEl = document.querySelector('[data-stat="gain"]');
-      if (distEl && !el.hasAttribute("data-fixed-distance")) distEl.textContent = fmt(m.km) + " km";
-      if (gainEl && !el.hasAttribute("data-fixed-gain")) gainEl.textContent = m.hasEle ? fmt(m.climb) + " m" : "n/a";
+      if (distEl && !el.hasAttribute("data-fixed-distance")) distEl.textContent = fmt(m.km);
+      if (gainEl && !el.hasAttribute("data-fixed-gain")) gainEl.textContent = m.hasEle ? fmt(m.climb) : "–";
 
       var list = document.getElementById("stages");
       if (list && tracks.length > 1) {
         tracks.forEach(function (t, i) {
           var li = document.createElement("li");
-          li.innerHTML = '<i style="background:' + STAGE_COLORS[i % STAGE_COLORS.length] + '"></i>';
+          li.style.setProperty("--c", STAGE_COLORS[i % STAGE_COLORS.length]);
+          li.tabIndex = 0;
           var b = document.createElement("b");
-          b.textContent = t.name || "Stage " + (i + 1);
+          b.textContent = (t.name || "Étape " + (i + 1)).replace(/_/g, " ").replace(/\s+/g, " ").trim().replace(/\s+-\s+/g, " → ");
           var s = document.createElement("span");
-          s.textContent = fmt(t.km) + " km" + (t.hasEle ? " · +" + fmt(t.climb) + " m" : "");
+          s.textContent = fmt(t.km) + " km" + (t.hasEle ? " · D+ " + fmt(t.climb) + " m" : "");
           li.appendChild(b);
           li.appendChild(s);
-          li.addEventListener("mouseenter", function () { lines[i].setStyle({ weight: 8 }).bringToFront(); });
-          li.addEventListener("mouseleave", function () { lines[i].setStyle({ weight: 4.5 }); });
-          li.addEventListener("click", function () { map.fitBounds(lines[i].getBounds(), { padding: [24, 24] }); });
+          // one stage at a time: hovering or choosing a stage dims the others
+          function focus(on) {
+            lines.forEach(function (l, k) { l.setStyle({ opacity: on && k !== i ? 0.25 : 1, weight: on && k === i ? 7 : 4.5 }); });
+            if (on) lines[i].bringToFront();
+          }
+          li.addEventListener("mouseenter", function () { focus(true); });
+          li.addEventListener("mouseleave", function () { focus(false); });
+          li.addEventListener("focus", function () { focus(true); });
+          li.addEventListener("blur", function () { focus(false); });
+          function zoom() { map.fitBounds(lines[i].getBounds(), { padding: [24, 24] }); }
+          li.addEventListener("click", zoom);
+          li.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); zoom(); } });
           list.appendChild(li);
         });
       }
 
       var profile = document.getElementById("elevation");
-      if (profile) drawProfile(profile, m.points, map, m.km);
+      if (profile) drawProfile(profile, m.points, map, m.km, tracks);
     }).catch(function (err) { console.error("GPX load failed", err); });
   }
 
-  function drawProfile(box, points, map, exactKm) {
+  function drawProfile(box, points, map, exactKm, tracks) {
     // the drawn line is simplified; scale its distances to the exact total for labels
     var kmScale = 1;
     var pts = points.filter(function (p) { return p.ele !== null; });
@@ -164,19 +189,31 @@
     function x(p) { return (p.d / total) * W; }
     function y(p) { return H - ((p.ele - lo) / (hi - lo)) * H; }
     var line = s.map(function (p, i) { return (i ? "L" : "M") + x(p).toFixed(1) + " " + y(p).toFixed(1); }).join(" ");
-    var area = line + " L" + W + " " + H + " L0 " + H + " Z";
+    // one filled area per stage, in the stage's map colour
+    var areas = "";
+    var start = 0;
+    tracks.forEach(function (t, k) {
+      var end = t.pts[t.pts.length - 1].d;
+      var seg = s.filter(function (p) { return p.d >= start && p.d <= end; });
+      if (seg.length > 1) {
+        var d = seg.map(function (p, j) { return (j ? "L" : "M") + x(p).toFixed(1) + " " + y(p).toFixed(1); }).join(" ");
+        areas += '<path d="' + d + " L" + x(seg[seg.length - 1]).toFixed(1) + " " + H + " L" + x(seg[0]).toFixed(1) + " " + H + ' Z" fill="' + STAGE_COLORS[k % STAGE_COLORS.length] + '" fill-opacity="0.8"></path>';
+      }
+      start = end;
+    });
 
     box.innerHTML =
       '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" style="height:calc(100% - 20px)">' +
-      '<path class="area" d="' + area + '"></path><path class="line" d="' + line + '"></path></svg>' +
+       areas + '<path class="line" d="' + line + '"></path></svg>' +
       '<div class="cursor"></div><div class="readout"></div>' +
-      '<span class="axis min">0 km · ' + fmt(minE) + "–" + fmt(maxE) + " m</span>" +
+      '<span class="axis min">0 km</span>' +
+      '<span class="axis top">alt. max ' + fmt(maxE) + " m</span>" +
       '<span class="axis max">' + fmt(total * kmScale / 1000) + " km</span>";
 
     var cursor = box.querySelector(".cursor");
     var readout = box.querySelector(".readout");
     var marker = L.circleMarker([s[0].lat, s[0].lon], {
-      radius: 8, color: "#1d2433", weight: 3, fillColor: "#f5b52e", fillOpacity: 1, interactive: false
+      radius: 8, color: INK, weight: 3, fillColor: "#ffffff", fillOpacity: 1, interactive: false
     });
 
     function nearest(d) {
@@ -211,41 +248,85 @@
     box.addEventListener("pointerleave", hide);
   }
 
-  // ---------- route sketches on listing cards ----------
+  // ---------- all rides on one map (bicycle list page) ----------
 
-  function drawSketch(svg) {
-    var urls = JSON.parse(svg.getAttribute("data-gpx"));
-    loadTracks(urls).then(function (tracks) {
-      var all = [];
-      tracks.forEach(function (t) { all = all.concat(t.pts); });
-      if (all.length < 2) return;
-      var minLat = Infinity, maxLat = -Infinity, minLon = Infinity, maxLon = -Infinity;
-      all.forEach(function (p) {
-        minLat = Math.min(minLat, p.lat); maxLat = Math.max(maxLat, p.lat);
-        minLon = Math.min(minLon, p.lon); maxLon = Math.max(maxLon, p.lon);
-      });
-      var kx = Math.cos(((minLat + maxLat) / 2) * Math.PI / 180);
-      var w = (maxLon - minLon) * kx || 1e-6, h = (maxLat - minLat) || 1e-6;
-      var scale = Math.min(200 / w, 150 / h);
-      var ox = (200 - w * scale) / 2, oy = (150 - h * scale) / 2;
-      function px(p) { return [(ox + (p.lon - minLon) * kx * scale).toFixed(1), (oy + (maxLat - p.lat) * scale).toFixed(1)]; }
-      var out = tracks.map(function (t) {
-        var stepT = Math.max(1, Math.ceil(t.pts.length / 400));
-        var d = "";
-        for (var i = 0; i < t.pts.length; i += stepT) d += (d ? "L" : "M") + px(t.pts[i]).join(" ");
-        return '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>';
-      });
-      var a = px(all[0]), z = px(all[all.length - 1]);
-      out.push('<circle cx="' + a[0] + '" cy="' + a[1] + '" r="4" fill="#fff" stroke="#1d2433" stroke-width="2" vector-effect="non-scaling-stroke"></circle>');
-      out.push('<circle cx="' + z[0] + '" cy="' + z[1] + '" r="4" fill="#1d2433"></circle>');
-      svg.innerHTML = out.join("");
+  function initOverview(el) {
+    var note = document.getElementById("rides-map-note");
+    if (typeof L === "undefined") { el.hidden = true; return; }   // Leaflet blocked: the legend still lists every trip
+    var rides = JSON.parse(el.getAttribute("data-rides"));
+    var touch = window.matchMedia("(pointer: coarse)").matches;
+    var map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.25, tap: false, dragging: !touch });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19
+    }).addTo(map);
+    // Bounds precomputed by tools/ride_stats.py: the map opens on the right area, no jump.
+    var known = L.latLngBounds([]);
+    rides.forEach(function (r) { if (r.bounds) known.extend(r.bounds); });
+    var fitted = known.isValid();
+    if (fitted) map.fitBounds(known, { padding: [20, 20] }); else map.setView([47.5, 3], 5);
+    // Touch: the first tap only unlocks panning (the page keeps scrolling until then).
+    // A tap on a route opens a small label with the link instead of leaving the page.
+    if (touch) {
+      var hint = document.createElement("div");
+      hint.className = "map-hint";
+      hint.textContent = "Touchez la carte pour la déplacer";
+      el.appendChild(hint);
+      var unlock = function () { map.dragging.enable(); hint.remove(); map.off("click popupopen", unlock); };
+      map.on("click popupopen", unlock);   // a first tap on a route counts too
+    }
 
-      var kmEl = svg.closest(".card") && svg.closest(".card").querySelector("[data-km]");
-      if (kmEl) kmEl.textContent = fmt(measure(tracks).km) + " km";
-    }).catch(function (err) { console.error("GPX load failed", err); });
+    var links = document.querySelectorAll("#rides-legend a[data-i], .story-item[data-i]");
+    var bounds = L.latLngBounds([]);
+    var groups = [];
+    function emphasise(i, on) {
+      (groups[i] || []).forEach(function (l) { l.setStyle({ weight: on ? 7 : 4 }); if (on) l.bringToFront(); });
+    }
+    Array.prototype.forEach.call(links, function (a) {
+      var i = +a.getAttribute("data-i");
+      a.addEventListener("mouseenter", function () { emphasise(i, true); });
+      a.addEventListener("mouseleave", function () { emphasise(i, false); });
+      a.addEventListener("focusin", function () { emphasise(i, true); });
+      a.addEventListener("focusout", function () { emphasise(i, false); });
+    });
+
+    var failed = [];
+    Promise.all(rides.map(function (r, i) {
+      return loadTracks(r.gpx).then(function (tracks) {
+        groups[i] = tracks.filter(function (t) { return t.pts.length > 1; }).map(function (t) {
+          var ll = t.pts.map(function (p) { return [p.lat, p.lon]; });
+          L.polyline(ll, { color: "#ffffff", weight: 7, opacity: 0.9, interactive: false }).addTo(map);
+          var line = L.polyline(ll, { color: r.color, weight: 4 }).addTo(map);
+          if (touch) {
+            var link = document.createElement("a");
+            link.href = r.url;
+            link.textContent = r.title + " →";
+            line.bindPopup(link, { closeButton: false, className: "route-popup", maxWidth: 220, autoPanPadding: [12, 12] });
+          } else {
+            line.bindTooltip(r.title, { sticky: true });
+            line.on("click", function () { window.location.href = r.url; });
+          }
+          bounds.extend(line.getBounds());
+          return line;
+        });
+      }).catch(function (err) {
+        console.error("GPX load failed", err);
+        failed.push(r.title);
+      });
+    })).then(function () {
+      map.invalidateSize();
+      if (!fitted && bounds.isValid()) map.fitBounds(bounds, { padding: [20, 20] });
+      if (failed.length && note) {
+        note.textContent = (failed.length === 1 ? "Le tracé de « " + failed[0] + " » n'a pas pu être chargé" :
+          "Certains tracés n'ont pas pu être chargés") + " : le récit reste accessible depuis la liste.";
+        note.hidden = false;
+      }
+    });
   }
+
+  var overview = document.getElementById("rides-map");
+  if (overview) initOverview(overview);
 
   var mapEl = document.getElementById("ride-map");
   if (mapEl) initMap(mapEl);
-  document.querySelectorAll("svg.route-sketch[data-gpx]").forEach(drawSketch);
 })();

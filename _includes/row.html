@@ -1,10 +1,25 @@
 {%- comment -%}
-  A row of 1 to 4 photos inside a story, side by side.
-  Usage in a trip or ride .md file:
-    {% include row.html photos="IMG_0012.jpg" %}
-    {% include row.html photos="IMG_0013.jpg, IMG_0014.jpg" caption="Bukhara at dusk" %}
+  Photos in a story, never cropped.
+    {% include row.html photos="IMG_0012.JPEG" %}                       one photo, sized by its shape:
+                                                                         panorama = full screen width, landscape = wide, portrait = text column
+    {% include row.html photos="IMG_0013.JPEG, IMG_0014.JPEG" caption="…" %}   2 to 5 photos side by side, same height
+  Optional: fit="bleed|wide|column" to force the size of a single photo.
   File names are relative to the page's photos_dir (or start with "/").
+  For one big photo with smaller ones stacked beside it, see mosaic.html.
 {%- endcomment -%}
 {%- assign names = include.photos | split: "," -%}
 {%- assign n = names.size -%}
-<div class="photo-row n{{ n }}"><div class="photos">{%- for raw in names -%}{%- assign name = raw | strip -%}{%- assign lead = name | slice: 0 -%}{%- if lead == "/" -%}{%- assign src = name -%}{%- else -%}{%- assign src = page.photos_dir | append: name -%}{%- endif -%}<figure><img src="{{ src | relative_url }}" alt="{{ include.alt | default: include.caption | default: page.title | escape }}" loading="lazy" decoding="async"></figure>{%- endfor -%}</div>{%- if include.caption -%}<p class="row-caption">{{ include.caption }}</p>{%- endif -%}</div>
+{%- assign sum = 0.0 -%}
+{%- for raw in names -%}{%- assign nm = raw | strip -%}{%- assign lead = nm | slice: 0 -%}{%- if lead == "/" -%}{%- assign p = nm -%}{%- else -%}{%- assign p = page.photos_dir | append: nm -%}{%- endif -%}{%- assign d = site.data.photos[p] -%}{%- if d -%}{%- assign sum = sum | plus: d.r -%}{%- else -%}{%- assign sum = sum | plus: 1.3333 -%}{%- endif -%}{%- endfor -%}
+{%- assign first = names | first | strip -%}
+{%- if n == 1 -%}
+  {%- assign size = include.fit -%}
+  {%- unless size -%}{%- if sum >= 1.6 -%}{%- assign size = "bleed" -%}{%- elsif sum >= 1 -%}{%- assign size = "wide" -%}{%- else -%}{%- assign size = "column" -%}{%- endif -%}{%- endunless -%}
+  {%- if size == "bleed" -%}{%- assign sz = "100vw" -%}{%- elsif size == "wide" -%}{%- assign sz = "(max-width: 1180px) 100vw, 1120px" -%}{%- else -%}{%- assign sz = "(max-width: 700px) 100vw, 640px" -%}{%- endif -%}
+<div class="pb single {{ size }}" style="--ar:{{ sum }}">{% include pic.html name=first sizes=sz alt=include.caption %}{% if include.caption and include.caption != "" %}<p class="pb-cap">{{ include.caption }}</p>{% endif %}</div>
+{%- else -%}
+  {%- comment -%} on phones the row splits into two lines (pairs of portraits stay together) {%- endcomment -%}
+  {%- assign half = n | divided_by: 2 -%}
+  {%- if n == 2 and sum < 2 -%}{%- assign half = 2 -%}{%- endif -%}
+<div class="pb row n{{ n }}" style="--sum:{{ sum }};--n1:{{ n | minus: 1 }}"><div class="pb-photos">{%- for raw in names -%}{%- if forloop.first or forloop.index0 == half -%}<div class="part">{%- endif -%}{%- assign nm = raw | strip -%}{%- assign lead = nm | slice: 0 -%}{%- if lead == "/" -%}{%- assign p = nm -%}{%- else -%}{%- assign p = page.photos_dir | append: nm -%}{%- endif -%}{%- assign d = site.data.photos[p] -%}{%- if d -%}{%- assign r = d.r -%}{%- else -%}{%- assign r = 1.3333 -%}{%- endif -%}{%- assign px = 1120.0 | times: r | divided_by: sum | round -%}{%- assign szr = "(max-width: 700px) 100vw, " | append: px | append: "px" -%}{% include pic.html name=nm sizes=szr alt=include.caption %}{%- if forloop.index == half or forloop.last -%}</div>{%- endif -%}{%- endfor -%}</div>{% if include.caption and include.caption != "" %}<p class="pb-cap">{{ include.caption }}</p>{% endif %}</div>
+{%- endif -%}

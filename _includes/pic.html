@@ -1,0 +1,22 @@
+{%- comment -%}
+  One photo as a <figure>, served from the light versions made by tools/build_photos.py
+  (srcset + exact width/height, so the page never jumps). Falls back to the original file, shown whole in a 4:3 box (run the script to get its true shape).
+  Params: name (file name relative to page.photos_dir, or a path starting with "/"),
+          sizes (srcset sizes), alt, class, href (optional link around the photo), label (optional caption under this photo, linked when href is set),
+          duplicate_link (true when a nearby title already links to the same page: the photo link leaves the tab order).
+{%- endcomment -%}
+{%- assign _n = include.name | strip -%}
+{%- assign _lead = _n | slice: 0 -%}
+{%- if _lead == "/" -%}{%- assign _src = _n -%}{%- else -%}{%- assign _src = page.photos_dir | append: _n -%}{%- endif -%}
+{%- assign _d = site.data.photos[_src] -%}
+<figure{% if include.class %} class="{{ include.class }}"{% endif %} style="--ar:{% if _d %}{{ _d.r }}{% else %}1.3333{% endif %};--ir:{% if _d %}{{ _d.ir }}{% else %}0.75{% endif %}">
+{%- if include.href -%}<a href="{{ include.href | relative_url }}"{% if include.duplicate_link %} tabindex="-1" aria-hidden="true"{% endif %}>{%- endif -%}
+{%- if _d -%}
+{%- assign _big = _d.v | last -%}
+<img src="{{ _big.src | relative_url }}" srcset="{% for v in _d.v %}{{ v.src | relative_url }} {{ v.w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}" sizes="{{ include.sizes | default: '(max-width: 700px) 100vw, 560px' }}" width="{{ _d.w }}" height="{{ _d.h }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
+{%- else -%}
+<img class="no-data" src="{{ _src | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
+{%- endif -%}
+{%- if include.href -%}</a>{%- endif -%}
+{%- if include.label -%}<figcaption>{% if include.href %}<a href="{{ include.href | relative_url }}">{{ include.label }}</a>{% else %}{{ include.label }}{% endif %}</figcaption>{%- endif -%}
+</figure>

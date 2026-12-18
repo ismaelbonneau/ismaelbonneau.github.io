@@ -1,38 +1,39 @@
 ---
 layout: default
-title: Travel
+title: Voyages
 section: travel
-description: Travel journal and photographs by Ismaël Bonneau.
+lang: fr
+description: Carnet de voyage et photos d'Ismaël Bonneau.
 ---
+{%- assign trips = site.trips | sort: "date" | reverse -%}
 <div class="wrap">
-  <header class="page-intro">
-    <span class="pill">Travel journal</span>
-    <h1>Places I have been</h1>
-    <p>Notes and photographs from trips. I travel with a camera and come back with too many pictures; these are the ones I kept.</p>
+  <header class="list-head">
+    <h1>Voyages</h1>
+    <p>Des notes et des photos de voyage.</p>
   </header>
 
-  {% assign trips = site.trips | sort: "date", "first" | reverse %}
-  {% if trips.size > 0 %}
-  <div class="card-grid">
+  <div class="story-list">
     {% for t in trips %}
-    {% include cover.html item=t %}
-    <a class="card" href="{{ t.url | relative_url }}">
-      <div class="card-media">
-        {% if cover_url %}
-        <img src="{{ cover_url | relative_url }}" alt="" loading="lazy">
-        {% else %}
-        <span class="card-placeholder">{{ t.country | default: t.title }}</span>
+    {%- include cover.html item=t -%}
+    <article class="story-item{% unless cover_url %} no-photo{% endunless %}">
+      <div class="story-text">
+        <h2><a href="{{ t.url | relative_url }}">{{ t.title }}</a></h2>
+        {%- assign show_country = false -%}{%- if t.country and t.country != t.title -%}{%- assign show_country = true -%}{%- endif -%}
+        {% if show_country or t.period or t.duration %}
+        <dl class="figures">
+          {% if show_country %}<div class="route"><dt class="vh">Pays</dt><dd>{{ t.country }}</dd></div>{% endif %}
+          {% if t.period %}<div class="route"><dt class="vh">Période</dt><dd>{{ t.period }}</dd></div>{% endif %}
+          {% if t.duration %}<div class="route"><dt class="vh">Durée</dt><dd>{{ t.duration }}</dd></div>{% endif %}
+        </dl>
         {% endif %}
-      </div>
-      <div class="card-body">
-        <span class="card-meta">{{ t.country }}{% if t.country and t.period %} · {% endif %}{{ t.period }}</span>
-        <h2>{{ t.title }}</h2>
         {% if t.summary %}<p>{{ t.summary }}</p>{% endif %}
+        <a class="read" href="{{ t.url | relative_url }}">Lire le récit →</a>
       </div>
-    </a>
+      {% if cover_url %}
+      <div class="story-photo">{% include pic.html name=cover_url href=t.url duplicate_link=true sizes="(max-width: 700px) 100vw, 700px" alt=t.title %}</div>
+      {% endif %}
+    </article>
     {% endfor %}
   </div>
-  {% else %}
-  <p class="empty-note">First stories coming soon.</p>
-  {% endif %}
+  {% if trips.size == 0 %}<p class="empty-note">Les premiers récits arrivent bientôt.</p>{% endif %}
 </div>
