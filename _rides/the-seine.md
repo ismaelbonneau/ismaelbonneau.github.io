@@ -25,7 +25,7 @@ Quand on vit en région parisienne, la Seine fait partie du décor. Un jour, la 
 
 Tout commence le samedi 6 mars 2021, en solitaire. Je sors de chez moi avec un objectif : rallier Rouen à vélo en traversant le Vexin. Une fois sorti de la banlieue, la campagne prend vite le dessus : des plateaux agricoles, des villages en pierre, et surtout pas mal de bosses. Pas le plus plat des chemins, mais l'un des plus jolis. En fin de journée, j'arrive à Rouen, et l'idée de suivre la Seine jusqu'au bout est lancée.
 
-{% include mosaic.html big="anquetil.JPEG" stack="IMG_7109.JPEG, rouen.JPEG" caption="Paris - Rouen" %}
+{% include mosaic.html big="IMG_7109.JPEG" stack="anquetil.JPEG, rouen.JPEG" caption="Paris - Rouen" %}
 
 <h2>Rouen → Le Havre</h2>
 <p class="day"><b>Jour 2</b> · 120 km</p>
@@ -36,7 +36,7 @@ Le voyage se poursuit le samedi 25 février 2023, à deux cette fois. Je retrouv
 
 Ensuite, on slalome dans les boucles de la Seine : c'est roulant, agréable, et les kilomètres défilent. À Tancarville, on emprunte le fameux pont pour passer sur l'autre rive. Ça peut sembler être un détour, mais c'est tout l'intérêt : on pourra ensuite revenir par le pont de Normandie pour arriver au Havre.
 
-{% include row.html photos="IMG_5573.JPEG, IMG_5616.JPEG, IMG_5634.JPEG" caption="On slalome dans les boucles de Seine" %}
+{% include mosaic.html big="IMG_5616.JPEG" stack="IMG_5634.JPEG" caption="On slalome dans les boucles de Seine" %}
 
 Un peu avant Honfleur, on traverse donc de nouveau, par le pont de Normandie. La pente est longue, le vent latéral souffle fort et on se cramponne au guidon : c'est le prix à payer pour la vue au sommet, sur l'estuaire et la mer, qui est magnifique.
 
