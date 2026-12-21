@@ -29,7 +29,7 @@ photos_dir: /assets/travel/Tunisie/
 
 <p>Sur le front de mer, le ribat, <span lang="ar" dir="rtl">رباط</span>, un fort construit à la fin du VIIIe siècle pour surveiller la côte, l'un des plus anciens du Maghreb. Ses murs ont servi de décor à plusieurs films, dont La Vie de Brian des Monty Python.</p>
 
-{% include mosaic.html big="IMG_9318.JPEG" stack="IMG_9184.JPEG" caption="Le front de mer" %}
+{% include row.html photos="IMG_9318.JPEG" caption="La Ribat de Monastir" %}
 
 <h2>Kairouan<span class="h2-alt" lang="ar" dir="rtl">القيروان</span></h2>
 
@@ -70,7 +70,7 @@ photos_dir: /assets/travel/Tunisie/
 
 <p>Pour sortir de Tunis vers la mer, on prend un bus qui nous fait passer par la Goulette, jusqu'à El Marsa. La Marsa, c'était le lieu de villégiature des beys de Tunis ; aujourd'hui, c'est une banlieue calme au bord de l'eau.</p>
 
-{% include mosaic.html big="IMG_0078.JPEG" stack="IMG_0070.JPEG" caption="De Tunis à La Marsa" %}
+{% include mosaic.html big="IMG_0078.JPEG" stack="IMG_0070.JPEG" phone="stack" caption="De Tunis à La Marsa" %}
 
 <h2>Carthage<span class="h2-alt" lang="ar" dir="rtl">قرطاج</span></h2>
 

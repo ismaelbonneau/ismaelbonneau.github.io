@@ -3,7 +3,7 @@
     {% include row.html photos="IMG_0012.JPEG" %}                       one photo, sized by its shape:
                                                                          panorama = full screen width, landscape = wide, portrait = text column
     {% include row.html photos="IMG_0013.JPEG, IMG_0014.JPEG" caption="…" %}   2 to 5 photos side by side, same height
-  Optional: fit="bleed|wide|column" to force the size of a single photo.
+  Optional: fit="bleed|wide|column" to force the size of a single photo; phone="stack" to put a pair one above the other on phones.
   File names are relative to the page's photos_dir (or start with "/").
   For one big photo with smaller ones stacked beside it, see mosaic.html.
 {%- endcomment -%}
@@ -20,6 +20,6 @@
 {%- else -%}
   {%- comment -%} on phones the row splits into two lines (a pair stays together unless both are landscapes) {%- endcomment -%}
   {%- assign half = n | divided_by: 2 -%}
-  {%- if n == 2 and sum < 2.2 -%}{%- assign half = 2 -%}{%- endif -%}
+  {%- if n == 2 and sum < 2.2 and include.phone != "stack" -%}{%- assign half = 2 -%}{%- endif -%}
 <div class="pb row n{{ n }}" style="--sum:{{ sum }};--n1:{{ n | minus: 1 }}"><div class="pb-photos">{%- for raw in names -%}{%- if forloop.first or forloop.index0 == half -%}<div class="part">{%- endif -%}{%- assign nm = raw | strip -%}{%- assign lead = nm | slice: 0 -%}{%- if lead == "/" -%}{%- assign p = nm -%}{%- else -%}{%- assign p = page.photos_dir | append: nm -%}{%- endif -%}{%- assign d = site.data.photos[p] -%}{%- if d -%}{%- assign r = d.r -%}{%- else -%}{%- assign r = 1.3333 -%}{%- endif -%}{%- assign px = 1120.0 | times: r | divided_by: sum | round -%}{%- assign szr = "(max-width: 700px) 100vw, " | append: px | append: "px" -%}{% include pic.html name=nm sizes=szr alt=include.caption %}{%- if forloop.index == half or forloop.last -%}</div>{%- endif -%}{%- endfor -%}</div>{% if include.caption and include.caption != "" %}<p class="pb-cap">{{ include.caption }}</p>{% endif %}</div>
 {%- endif -%}

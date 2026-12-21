@@ -1,7 +1,7 @@
 {%- comment -%}
   One big photo with 2 or 3 smaller photos stacked beside it, both sides the same height, never cropped.
     {% include mosaic.html big="IMG_3001.JPEG" stack="IMG_3069.JPEG, IMG_3047.JPEG" caption="…" %}
-  Optional: side="right" puts the big photo on the right.
+  Optional: side="right" puts the big photo on the right; phone="stack" puts a pair one above the other on phones.
   Works best when the stacked photos are landscapes.
 {%- endcomment -%}
 {%- assign bn = include.big | strip -%}
@@ -11,5 +11,5 @@
 {%- assign S = 0.0 -%}
 {%- for raw in names -%}{%- assign nm = raw | strip -%}{%- assign lead = nm | slice: 0 -%}{%- if lead == "/" -%}{%- assign p = nm -%}{%- else -%}{%- assign p = page.photos_dir | append: nm -%}{%- endif -%}{%- assign d = site.data.photos[p] -%}{%- if d -%}{%- assign S = S | plus: d.ir -%}{%- else -%}{%- assign S = S | plus: 0.75 -%}{%- endif -%}{%- endfor -%}
 {%- comment -%} a single stacked photo makes a pair: it stays side by side on phones, unless both are landscapes {%- endcomment -%}
-{%- assign pair = false -%}{%- if names.size == 1 -%}{%- assign both = 1.0 | divided_by: S | plus: a -%}{%- if both < 2.2 -%}{%- assign pair = true -%}{%- endif -%}{%- endif -%}
+{%- assign pair = false -%}{%- if names.size == 1 -%}{%- assign both = 1.0 | divided_by: S | plus: a -%}{%- if both < 2.2 and include.phone != "stack" -%}{%- assign pair = true -%}{%- endif -%}{%- endif -%}
 <div class="pb mosaic{% if include.side == 'right' %} right{% endif %}{% if pair %} pair{% endif %}" style="--a:{{ a }};--S:{{ S }};--n1:{{ names.size | minus: 1 }}"><div class="pb-photos">{% include pic.html name=bn class="big" sizes="(max-width: 700px) 100vw, 760px" alt=include.caption %}<div class="stack">{%- for raw in names -%}{% include pic.html name=raw sizes="(max-width: 700px) 50vw, 380px" alt=include.caption %}{%- endfor -%}</div></div>{% if include.caption and include.caption != "" %}<p class="pb-cap">{{ include.caption }}</p>{% endif %}</div>

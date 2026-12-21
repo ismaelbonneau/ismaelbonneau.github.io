@@ -52,6 +52,6 @@ cover: /assets/travel/Tanger/cover.JPEG
 
 <p>Pour la suite, direction l'Espagne, par la mer. Le ferry part de Tanger Med, à une quarantaine de kilomètres de la ville, ouvert en 2007 et devenu l'un des plus grands ports d'Afrique : des grues à perte de vue, et des milliers de peugeot neuves alignées en attendant d'être chargées. L'attente sera longue: le ferry a plusieurs heures de retard car des vents violents ont fermé la navigation dans le détroit toute la journée.</p>
 
-{% include row.html photos="IMG_9999.JPEG, IMG_9959.JPEG" caption="Tanger Med, avec le rocher de Gibraltar au fond" %}
+{% include row.html photos="IMG_9999.JPEG, IMG_9959.JPEG" phone="stack" caption="Tanger Med, avec le rocher de Gibraltar au fond" %}
 
 <p>Au loin, on voit déjà le rocher de Gibraltar. Son nom vient de l'arabe <span lang="ar" dir="rtl">جبل طارق</span>, <i>Jabal Tariq</i>, « la montagne de Tariq », du nom du chef berbère qui a traversé le détroit en 711 pour conquérir la péninsule. C'est le début de huit siècles d'al-Andalus… et la suite de ce voyage, en <a href="/travel/andalousie/">Andalousie</a>.</p>
