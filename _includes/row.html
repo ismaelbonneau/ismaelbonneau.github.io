@@ -18,8 +18,8 @@
   {%- if size == "bleed" -%}{%- assign sz = "100vw" -%}{%- elsif size == "wide" -%}{%- assign sz = "(max-width: 1180px) 100vw, 1120px" -%}{%- else -%}{%- assign sz = "(max-width: 700px) 100vw, 640px" -%}{%- endif -%}
 <div class="pb single {{ size }}" style="--ar:{{ sum }}">{% include pic.html name=first sizes=sz alt=include.caption %}{% if include.caption and include.caption != "" %}<p class="pb-cap">{{ include.caption }}</p>{% endif %}</div>
 {%- else -%}
-  {%- comment -%} on phones the row splits into two lines (pairs of portraits stay together) {%- endcomment -%}
+  {%- comment -%} on phones the row splits into two lines (a pair stays together unless both are landscapes) {%- endcomment -%}
   {%- assign half = n | divided_by: 2 -%}
-  {%- if n == 2 and sum < 2 -%}{%- assign half = 2 -%}{%- endif -%}
+  {%- if n == 2 and sum < 2.2 -%}{%- assign half = 2 -%}{%- endif -%}
 <div class="pb row n{{ n }}" style="--sum:{{ sum }};--n1:{{ n | minus: 1 }}"><div class="pb-photos">{%- for raw in names -%}{%- if forloop.first or forloop.index0 == half -%}<div class="part">{%- endif -%}{%- assign nm = raw | strip -%}{%- assign lead = nm | slice: 0 -%}{%- if lead == "/" -%}{%- assign p = nm -%}{%- else -%}{%- assign p = page.photos_dir | append: nm -%}{%- endif -%}{%- assign d = site.data.photos[p] -%}{%- if d -%}{%- assign r = d.r -%}{%- else -%}{%- assign r = 1.3333 -%}{%- endif -%}{%- assign px = 1120.0 | times: r | divided_by: sum | round -%}{%- assign szr = "(max-width: 700px) 100vw, " | append: px | append: "px" -%}{% include pic.html name=nm sizes=szr alt=include.caption %}{%- if forloop.index == half or forloop.last -%}</div>{%- endif -%}{%- endfor -%}</div>{% if include.caption and include.caption != "" %}<p class="pb-cap">{{ include.caption }}</p>{% endif %}</div>
 {%- endif -%}

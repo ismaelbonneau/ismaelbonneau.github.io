@@ -98,7 +98,7 @@ photos_dir: /assets/travel/Ouzbekistan/
 <h2>Chinorkent<span class="h2-alt" lang="uz-Cyrl">Тоғлар</span></h2>
 <p>Dernier jour, petite échappée dans les montagnes à l'est de Tashkent, les premiers sommets du Tian Shan, encore enneigés. On s'y rend avec la sorte de TER/RER local, récent et bien climatisé en 1h à peu près, puis on prend le télécabine pour admirer le paysage d'en-haut. Quel contraste avec le désert de Khiva il y a quelques jours!</p>
 
-{% include row.html photos="IMG_1180.JPEG, IMG_1184.JPEG" caption="Chinorkent, près de la frontière" %}
+{% include mosaic.html big="IMG_1180.JPEG" stack="IMG_1184.JPEG" caption="Chinorkent, près de la frontière" %}
 
 <h2>Plombir<span class="h2-alt" lang="uz-Cyrl">Пломбир</span></h2>
 

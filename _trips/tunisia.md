@@ -29,7 +29,7 @@ photos_dir: /assets/travel/Tunisie/
 
 <p>Sur le front de mer, le ribat, <span lang="ar" dir="rtl">رباط</span>, un fort construit à la fin du VIIIe siècle pour surveiller la côte, l'un des plus anciens du Maghreb. Ses murs ont servi de décor à plusieurs films, dont La Vie de Brian des Monty Python.</p>
 
-{% include row.html photos="IMG_9318.JPEG, IMG_9184.JPEG" caption="Le front de mer" %}
+{% include mosaic.html big="IMG_9318.JPEG" stack="IMG_9184.JPEG" caption="Le front de mer" %}
 
 <h2>Kairouan<span class="h2-alt" lang="ar" dir="rtl">القيروان</span></h2>
 
@@ -46,7 +46,7 @@ photos_dir: /assets/travel/Tunisie/
 
 <p>Arrivée à Sousse en fin de journée, juste à temps pour voir le ciel s'embraser au-dessus de la mer. Le lendemain matin, la plage était presque vide.</p>
 
-{% include row.html photos="IMG_9732.JPEG, IMG_9659.JPEG" caption="Le bord de mer" %}
+{% include row.html photos="IMG_9659.JPEG" caption="Le bord de mer" %}
 
 <p>La médina de Sousse est classée à l'Unesco, avec ses remparts du IXe siècle et son ribat, cousin de celui de Monastir. La ville est bien plus ancienne : avant d'être arabe, elle a été phénicienne puis romaine, sous le nom d'Hadrumète. Dans les ruelles, des chats partout, qui ne se laissent pas déranger. En haut de la médina, la kasbah, dont la tour servait aussi de phare, abrite aujourd'hui un musée plein de mosaïques romaines.</p>
 
@@ -70,7 +70,7 @@ photos_dir: /assets/travel/Tunisie/
 
 <p>Pour sortir de Tunis vers la mer, on prend un bus qui nous fait passer par la Goulette, jusqu'à El Marsa. La Marsa, c'était le lieu de villégiature des beys de Tunis ; aujourd'hui, c'est une banlieue calme au bord de l'eau.</p>
 
-{% include row.html photos="IMG_0078.JPEG, IMG_0070.JPEG" caption="De Tunis à La Marsa" %}
+{% include mosaic.html big="IMG_0078.JPEG" stack="IMG_0070.JPEG" caption="De Tunis à La Marsa" %}
 
 <h2>Carthage<span class="h2-alt" lang="ar" dir="rtl">قرطاج</span></h2>
 

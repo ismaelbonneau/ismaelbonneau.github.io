@@ -398,6 +398,7 @@ mark { background: none; color: inherit; }
 .figures .route dd { font-weight: 600; font-size: 17px; }
 
 .article-cover { margin: 40px auto 0; }
+.article-cover figure { margin: 0; }
 .article-cover img { margin: 0 auto; max-height: 80vh; width: auto; height: auto; border-radius: var(--radius); }
 
 .prose {
@@ -676,6 +677,8 @@ mark { background: none; color: inherit; }
   .story-photo { order: -1; }
 
   .article-head { padding-top: 22px; }
+  .article-cover { margin-top: 26px; padding-left: 0; padding-right: 0; }  /* edge to edge, still uncropped */
+  .article-cover img { width: 100%; max-height: none; border-radius: 0; }
   .dek { font-size: 18px; }
   .figures { gap: 4px 22px; font-size: 14px; }
   .figures dd { font-size: 18px; }
@@ -696,10 +699,10 @@ mark { background: none; color: inherit; }
   .pb.squares.c4 .pb-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pb.squares figcaption { font-size: 14px; }
   .pb.squares .pb-cap { max-width: none; }
-  /* a mosaic: the big photo on top, the stack as a row below */
-  .pb.mosaic .pb-photos, .pb.mosaic.right .pb-photos { flex-direction: column; }
-  .pb.mosaic .stack { width: 100%; flex-direction: row; }
-  .pb.mosaic .stack figure { flex: calc(var(--ar) * 100) 1 0; }
+  /* a mosaic: the big photo on top, the stack as a row below (a pair stays side by side) */
+  .pb.mosaic:not(.pair) .pb-photos { flex-direction: column; }
+  .pb.mosaic:not(.pair) .stack { width: 100%; flex-direction: row; }
+  .pb.mosaic:not(.pair) .stack figure { flex: calc(var(--ar) * 100) 1 0; }
   .pb.mosaic .pb-cap { max-width: none; }
 
   .ride-map { height: 300px; }

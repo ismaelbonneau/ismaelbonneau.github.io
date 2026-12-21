@@ -54,7 +54,7 @@ Personal site: resume, projects, travel journal, bicycle trips. Built by GitHub 
    A section title can carry the same native line: `<h2>La plage<span class="h2-alt" lang="ar" dir="rtl">الشاطئ</span></h2>`. A word in Arabic inside the text: `<span lang="ar" dir="rtl">المدينة</span>`.
 
    - `row.html` with **one photo** sizes it by its shape: a panorama (wider than 16:10) runs the full screen width, a landscape gets the wide measure, a portrait stays in the text column. Force it with `fit="bleed"`, `fit="wide"` or `fit="column"`.
-   - `row.html` with **2 to 5 photos** puts them side by side at the same height. On a phone they split into two lines.
+   - `row.html` with **2 to 5 photos** puts them side by side at the same height. On a phone they split into two lines, except a pair, which stays side by side unless both photos are landscapes (same for a `mosaic.html` with a single stacked photo).
    - `mosaic.html`: one big photo with 2 or 3 smaller ones stacked beside it, both sides the same height. Best with landscapes in the stack. `side="right"` puts the big one on the right.
    - `grid.html`: photos in lines of 2 (or `cols="3"`), each line at one height, so each photo stays big. Stays 2 per line on a phone. Works with any count: a lone last photo keeps the same size as the others, centred.
    - `squares.html`: a plate of square photos (dishes, objects), 3 per line with an optional label and note under each, or `cols="4"` for a tight plate with one caption. Crop the photos square yourself first: the site never crops, so a photo that is not square keeps its shape.

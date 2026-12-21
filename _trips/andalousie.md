@@ -68,7 +68,7 @@ cover: /assets/travel/Andalousie/cover.JPEG
 
 <p>Antequera, on s'y est arrêtés presque par hasard, entre Cordoue et Grenade. Une petite ville blanche au pied des collines, avec beaucoup trop d'églises pour sa taille.</p>
 
-{% include row.html photos="IMG_1291.JPEG, IMG_1321.JPEG, IMG_1313.JPEG" caption="" %}
+{% include row.html photos="IMG_1321.JPEG, IMG_1291.JPEG, IMG_1313.JPEG" caption="" %}
 
 <p>Depuis les hauteurs, on voit la <i lang="es">Peña de los Enamorados</i>, « le rocher des Amoureux », ce rocher qui ressemble à un visage allongé. La légende raconte que deux amoureux, un chrétien et la fille d'un seigneur musulman, s'en seraient jetés ensemble plutôt que d'être séparés.</p>
 
@@ -82,4 +82,4 @@ cover: /assets/travel/Andalousie/cover.JPEG
 
 <p>Petit détail : <i lang="es">granada</i>, en espagnol, c'est aussi la grenade, le fruit, et on la retrouve partout en ville, jusque sur les bornes et les plaques d'égout. Derrière la ville, la Sierra Nevada, encore enneigée en plein mois de mai. Son plus haut sommet, le Mulhacén (3 479 m), le plus haut de l'Espagne continentale, porte le nom d'un sultan de Grenade qui y aurait été enterré.</p>
 
-{% include row.html photos="IMG_1718.JPEG, IMG_1748.JPEG" caption="La Sierra Nevada" %}
+{% include row.html photos="IMG_1748.JPEG" caption="La Sierra Nevada" %}
