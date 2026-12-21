@@ -1,0 +1,22 @@
+{%- comment -%}
+  A plate of square photos (dishes, objects, a collection), crop them square yourself first.
+    {% include squares.html photos="IMG_1.JPEG, IMG_2.JPEG, IMG_3.JPEG" labels="Plov|Lagman|Samsa" notes="Tashkent · 9 mai|Khiva|" caption="À table" %}
+    {% include squares.html cols="4" photos="…" caption="Plombir" %}
+  cols: 3 (default, 2 per line on phones) or 4 (3 per line on phones).
+  labels / notes: optional, one per photo, separated by "|" (leave a slot empty to skip one).
+  The site never crops: a photo that is not square keeps its own shape.
+  File names are relative to the page's photos_dir (or start with "/").
+{%- endcomment -%}
+{%- assign names = include.photos | split: "," -%}
+{%- assign cols = include.cols | default: 3 | plus: 0 -%}{%- if cols != 4 -%}{%- assign cols = 3 -%}{%- endif -%}
+{%- assign labels = include.labels | default: "" | split: "|" -%}
+{%- assign notes = include.notes | default: "" | split: "|" -%}
+{%- if cols == 4 -%}{%- assign szr = "(max-width: 700px) 33vw, 280px" -%}{%- else -%}{%- assign szr = "(max-width: 700px) 50vw, 300px" -%}{%- endif -%}
+<div class="pb squares c{{ cols }}"><div class="pb-photos">
+{%- for raw in names -%}
+  {%- assign i = forloop.index0 -%}{%- assign lb = labels[i] | strip -%}{%- assign nt = notes[i] | strip -%}{%- assign nm = raw | strip -%}
+  {%- capture cap -%}{%- if lb != "" -%}<b>{{ lb }}</b>{%- endif -%}{%- if nt != "" -%}<span>{{ nt }}</span>{%- endif -%}{%- endcapture -%}
+  {%- assign alt = lb | default: include.caption -%}
+  {%- if cap != "" -%}{% include pic.html name=nm sizes=szr alt=alt label=cap %}{%- else -%}{% include pic.html name=nm sizes=szr alt=alt %}{%- endif -%}
+{%- endfor -%}
+</div>{% if include.caption and include.caption != "" %}<p class="pb-cap">{{ include.caption }}</p>{% endif %}</div>

@@ -1,0 +1,23 @@
+# Fonts for a trip's native-language title (front matter: title_alt_font).
+# google: the family as written in a Google Fonts css2 URL; only the title's own letters are downloaded.
+# scale: size relative to the standard native-title size (scripts look bigger or smaller at the same size).
+"Reem Kufi":
+  google: "Reem+Kufi:wght@700"
+  stack: "'Reem Kufi', 'Noto Kufi Arabic', serif"
+  weight: 700
+  scale: 1.1
+"Yeseva One":
+  google: "Yeseva+One"
+  stack: "'Yeseva One', Georgia, serif"
+  weight: 400
+  scale: 0.9
+"Ibarra Real Nova":
+  google: "Ibarra+Real+Nova:wght@700"
+  stack: "'Ibarra Real Nova', Georgia, serif"
+  weight: 700
+  scale: 1
+"Aref Ruqaa":
+  google: "Aref+Ruqaa:wght@700"
+  stack: "'Aref Ruqaa', 'Noto Naskh Arabic', serif"
+  weight: 700
+  scale: 1.15

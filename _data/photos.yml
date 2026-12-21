@@ -178,9 +178,9 @@
     - { w: 1536, src: "/assets/img/bicycle/lille-amsterdam/IMG_0540-1600.jpg" }
 "/assets/bicycle/lille-amsterdam/IMG_0540_cover.JPEG":
   w: 1536
-  h: 1152
-  r: 1.3333
-  ir: 0.7500
+  h: 864
+  r: 1.7778
+  ir: 0.5625
   v:
     - { w: 800, src: "/assets/img/bicycle/lille-amsterdam/IMG_0540_cover-800.jpg" }
     - { w: 1536, src: "/assets/img/bicycle/lille-amsterdam/IMG_0540_cover-1600.jpg" }
@@ -441,10 +441,10 @@
     - { w: 800, src: "/assets/img/bicycle/lille-marseille/IMG_2860-800.jpg" }
     - { w: 1380, src: "/assets/img/bicycle/lille-marseille/IMG_2860-1600.jpg" }
 "/assets/bicycle/lille-marseille/IMG_2984.JPEG":
-  w: 2048
-  h: 1078
-  r: 1.8998
-  ir: 0.5264
+  w: 1904
+  h: 1071
+  r: 1.7778
+  ir: 0.5625
   v:
     - { w: 800, src: "/assets/img/bicycle/lille-marseille/IMG_2984-800.jpg" }
     - { w: 1600, src: "/assets/img/bicycle/lille-marseille/IMG_2984-1600.jpg" }
@@ -824,6 +824,14 @@
   v:
     - { w: 800, src: "/assets/img/bicycle/the-seine/anquetil-800.jpg" }
     - { w: 1140, src: "/assets/img/bicycle/the-seine/anquetil-1600.jpg" }
+"/assets/bicycle/the-seine/cover.JPEG":
+  w: 1904
+  h: 1071
+  r: 1.7778
+  ir: 0.5625
+  v:
+    - { w: 800, src: "/assets/img/bicycle/the-seine/cover-800.jpg" }
+    - { w: 1600, src: "/assets/img/bicycle/the-seine/cover-1600.jpg" }
 "/assets/bicycle/the-seine/IMG_3706.JPEG":
   w: 1536
   h: 2048
@@ -1087,3 +1095,1299 @@
   v:
     - { w: 800, src: "/assets/img/bicycle/the-seine/sieste-800.jpg" }
     - { w: 1170, src: "/assets/img/bicycle/the-seine/sieste-1600.jpg" }
+"/assets/travel/Andalousie/cover.JPEG":
+  w: 2048
+  h: 1152
+  r: 1.7778
+  ir: 0.5625
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/cover-800.jpg" }
+    - { w: 1600, src: "/assets/img/travel/Andalousie/cover-1600.jpg" }
+"/assets/travel/Andalousie/IMG_0106.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_0106-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_0106-1600.jpg" }
+"/assets/travel/Andalousie/IMG_0136.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_0136-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_0136-1600.jpg" }
+"/assets/travel/Andalousie/IMG_0163.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_0163-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_0163-1600.jpg" }
+"/assets/travel/Andalousie/IMG_0164.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_0164-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_0164-1600.jpg" }
+"/assets/travel/Andalousie/IMG_0214.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_0214-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_0214-1600.jpg" }
+"/assets/travel/Andalousie/IMG_0259.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_0259-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_0259-1600.jpg" }
+"/assets/travel/Andalousie/IMG_0339.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_0339-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_0339-1600.jpg" }
+"/assets/travel/Andalousie/IMG_0388.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_0388-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_0388-1600.jpg" }
+"/assets/travel/Andalousie/IMG_0413.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_0413-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_0413-1600.jpg" }
+"/assets/travel/Andalousie/IMG_0437.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_0437-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_0437-1600.jpg" }
+"/assets/travel/Andalousie/IMG_0447.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_0447-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_0447-1600.jpg" }
+"/assets/travel/Andalousie/IMG_0461.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_0461-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_0461-1600.jpg" }
+"/assets/travel/Andalousie/IMG_0490.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_0490-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_0490-1600.jpg" }
+"/assets/travel/Andalousie/IMG_0562.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_0562-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_0562-1600.jpg" }
+"/assets/travel/Andalousie/IMG_0613.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_0613-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_0613-1600.jpg" }
+"/assets/travel/Andalousie/IMG_0907.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_0907-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_0907-1600.jpg" }
+"/assets/travel/Andalousie/IMG_0954.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_0954-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_0954-1600.jpg" }
+"/assets/travel/Andalousie/IMG_0980.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_0980-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_0980-1600.jpg" }
+"/assets/travel/Andalousie/IMG_0998.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_0998-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_0998-1600.jpg" }
+"/assets/travel/Andalousie/IMG_1028.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_1028-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_1028-1600.jpg" }
+"/assets/travel/Andalousie/IMG_1048.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_1048-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_1048-1600.jpg" }
+"/assets/travel/Andalousie/IMG_1100.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_1100-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_1100-1600.jpg" }
+"/assets/travel/Andalousie/IMG_1212.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_1212-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_1212-1600.jpg" }
+"/assets/travel/Andalousie/IMG_1291.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_1291-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_1291-1600.jpg" }
+"/assets/travel/Andalousie/IMG_1313.JPEG":
+  w: 2048
+  h: 1536
+  r: 1.3333
+  ir: 0.7500
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_1313-800.jpg" }
+    - { w: 1600, src: "/assets/img/travel/Andalousie/IMG_1313-1600.jpg" }
+"/assets/travel/Andalousie/IMG_1321.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_1321-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_1321-1600.jpg" }
+"/assets/travel/Andalousie/IMG_1337.JPEG":
+  w: 2048
+  h: 1536
+  r: 1.3333
+  ir: 0.7500
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_1337-800.jpg" }
+    - { w: 1600, src: "/assets/img/travel/Andalousie/IMG_1337-1600.jpg" }
+"/assets/travel/Andalousie/IMG_1535.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_1535-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_1535-1600.jpg" }
+"/assets/travel/Andalousie/IMG_1718.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_1718-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_1718-1600.jpg" }
+"/assets/travel/Andalousie/IMG_1748.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_1748-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_1748-1600.jpg" }
+"/assets/travel/Andalousie/IMG_1923.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Andalousie/IMG_1923-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Andalousie/IMG_1923-1600.jpg" }
+"/assets/travel/Ouzbekistan/1130887.JPEG":
+  w: 3448
+  h: 4592
+  r: 0.7509
+  ir: 1.3318
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/1130887-800.jpg" }
+    - { w: 1600, src: "/assets/img/travel/Ouzbekistan/1130887-1600.jpg" }
+"/assets/travel/Ouzbekistan/1130888.JPEG":
+  w: 3448
+  h: 4592
+  r: 0.7509
+  ir: 1.3318
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/1130888-800.jpg" }
+    - { w: 1600, src: "/assets/img/travel/Ouzbekistan/1130888-1600.jpg" }
+"/assets/travel/Ouzbekistan/1130897.JPEG":
+  w: 3448
+  h: 4592
+  r: 0.7509
+  ir: 1.3318
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/1130897-800.jpg" }
+    - { w: 1600, src: "/assets/img/travel/Ouzbekistan/1130897-1600.jpg" }
+"/assets/travel/Ouzbekistan/1140034.JPEG":
+  w: 3448
+  h: 4592
+  r: 0.7509
+  ir: 1.3318
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/1140034-800.jpg" }
+    - { w: 1600, src: "/assets/img/travel/Ouzbekistan/1140034-1600.jpg" }
+"/assets/travel/Ouzbekistan/1140055.JPEG":
+  w: 3448
+  h: 4592
+  r: 0.7509
+  ir: 1.3318
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/1140055-800.jpg" }
+    - { w: 1600, src: "/assets/img/travel/Ouzbekistan/1140055-1600.jpg" }
+"/assets/travel/Ouzbekistan/couchette.JPEG":
+  w: 1200
+  h: 1600
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/couchette-800.jpg" }
+    - { w: 1200, src: "/assets/img/travel/Ouzbekistan/couchette-1600.jpg" }
+"/assets/travel/Ouzbekistan/cover.JPEG":
+  w: 2048
+  h: 1152
+  r: 1.7778
+  ir: 0.5625
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/cover-800.jpg" }
+    - { w: 1600, src: "/assets/img/travel/Ouzbekistan/cover-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0002.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0002-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_0002-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0079.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0079-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_0079-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0210.JPEG":
+  w: 2048
+  h: 1536
+  r: 1.3333
+  ir: 0.7500
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0210-800.jpg" }
+    - { w: 1600, src: "/assets/img/travel/Ouzbekistan/IMG_0210-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0213.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0213-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_0213-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0266.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0266-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_0266-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0274.JPEG":
+  w: 1408
+  h: 1056
+  r: 1.3333
+  ir: 0.7500
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0274-800.jpg" }
+    - { w: 1408, src: "/assets/img/travel/Ouzbekistan/IMG_0274-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0339.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0339-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_0339-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0353.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0353-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_0353-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0376.JPEG":
+  w: 2048
+  h: 1536
+  r: 1.3333
+  ir: 0.7500
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0376-800.jpg" }
+    - { w: 1600, src: "/assets/img/travel/Ouzbekistan/IMG_0376-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0386.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0386-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_0386-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0403.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0403-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_0403-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0553.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0553-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_0553-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0582.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0582-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_0582-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0640.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0640-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_0640-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0646.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0646-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_0646-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0692.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0692-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_0692-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0712.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0712-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_0712-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0754.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0754-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_0754-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0766.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0766-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_0766-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0809.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0809-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_0809-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0814.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0814-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_0814-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0903.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0903-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_0903-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0955.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0955-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_0955-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0956.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0956-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_0956-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_0972.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_0972-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_0972-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_1075.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_1075-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_1075-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_1077.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_1077-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_1077-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_1089.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_1089-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_1089-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_1180.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_1180-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_1180-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_1184.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_1184-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_1184-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_1200.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_1200-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_1200-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_1304.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_1304-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_1304-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_1314.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_1314-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_1314-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_1317.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_1317-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_1317-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_1361.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_1361-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_1361-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_1378.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_1378-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_1378-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9274.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9274-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9274-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9293.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9293-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9293-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9301.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9301-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9301-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9308.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9308-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9308-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9318.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9318-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9318-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9324.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9324-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9324-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9352.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9352-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9352-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9371.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9371-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9371-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9390.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9390-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9390-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9412.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9412-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9412-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9418.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9418-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9418-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9424.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9424-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9424-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9429.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9429-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9429-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9437.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9437-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9437-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9496.JPEG":
+  w: 2048
+  h: 1536
+  r: 1.3333
+  ir: 0.7500
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9496-800.jpg" }
+    - { w: 1600, src: "/assets/img/travel/Ouzbekistan/IMG_9496-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9506.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9506-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9506-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9555.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9555-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9555-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9588.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9588-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9588-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9620.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9620-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9620-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9644.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9644-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9644-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9648.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9648-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9648-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9682.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9682-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9682-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9828.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9828-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9828-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9835.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9835-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9835-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9880.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9880-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9880-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9884.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9884-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9884-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9900.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9900-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9900-1600.jpg" }
+"/assets/travel/Ouzbekistan/IMG_9974.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Ouzbekistan/IMG_9974-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Ouzbekistan/IMG_9974-1600.jpg" }
+"/assets/travel/Tanger/cover.JPEG":
+  w: 2048
+  h: 1152
+  r: 1.7778
+  ir: 0.5625
+  v:
+    - { w: 800, src: "/assets/img/travel/Tanger/cover-800.jpg" }
+    - { w: 1600, src: "/assets/img/travel/Tanger/cover-1600.jpg" }
+"/assets/travel/Tanger/IMG_9449.JPEG":
+  w: 2048
+  h: 1536
+  r: 1.3333
+  ir: 0.7500
+  v:
+    - { w: 800, src: "/assets/img/travel/Tanger/IMG_9449-800.jpg" }
+    - { w: 1600, src: "/assets/img/travel/Tanger/IMG_9449-1600.jpg" }
+"/assets/travel/Tanger/IMG_9513.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tanger/IMG_9513-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tanger/IMG_9513-1600.jpg" }
+"/assets/travel/Tanger/IMG_9516.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tanger/IMG_9516-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tanger/IMG_9516-1600.jpg" }
+"/assets/travel/Tanger/IMG_9536.JPEG":
+  w: 2048
+  h: 1536
+  r: 1.3333
+  ir: 0.7500
+  v:
+    - { w: 800, src: "/assets/img/travel/Tanger/IMG_9536-800.jpg" }
+    - { w: 1600, src: "/assets/img/travel/Tanger/IMG_9536-1600.jpg" }
+"/assets/travel/Tanger/IMG_9604.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tanger/IMG_9604-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tanger/IMG_9604-1600.jpg" }
+"/assets/travel/Tanger/IMG_9621.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tanger/IMG_9621-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tanger/IMG_9621-1600.jpg" }
+"/assets/travel/Tanger/IMG_9639.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tanger/IMG_9639-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tanger/IMG_9639-1600.jpg" }
+"/assets/travel/Tanger/IMG_9697.JPEG":
+  w: 2048
+  h: 1536
+  r: 1.3333
+  ir: 0.7500
+  v:
+    - { w: 800, src: "/assets/img/travel/Tanger/IMG_9697-800.jpg" }
+    - { w: 1600, src: "/assets/img/travel/Tanger/IMG_9697-1600.jpg" }
+"/assets/travel/Tanger/IMG_9776.JPEG":
+  w: 2048
+  h: 1536
+  r: 1.3333
+  ir: 0.7500
+  v:
+    - { w: 800, src: "/assets/img/travel/Tanger/IMG_9776-800.jpg" }
+    - { w: 1600, src: "/assets/img/travel/Tanger/IMG_9776-1600.jpg" }
+"/assets/travel/Tanger/IMG_9833.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tanger/IMG_9833-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tanger/IMG_9833-1600.jpg" }
+"/assets/travel/Tanger/IMG_9867.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tanger/IMG_9867-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tanger/IMG_9867-1600.jpg" }
+"/assets/travel/Tanger/IMG_9917.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tanger/IMG_9917-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tanger/IMG_9917-1600.jpg" }
+"/assets/travel/Tanger/IMG_9959.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tanger/IMG_9959-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tanger/IMG_9959-1600.jpg" }
+"/assets/travel/Tanger/IMG_9999.JPEG":
+  w: 2048
+  h: 1536
+  r: 1.3333
+  ir: 0.7500
+  v:
+    - { w: 800, src: "/assets/img/travel/Tanger/IMG_9999-800.jpg" }
+    - { w: 1600, src: "/assets/img/travel/Tanger/IMG_9999-1600.jpg" }
+"/assets/travel/Tanger/plage.JPEG":
+  w: 1536
+  h: 864
+  r: 1.7778
+  ir: 0.5625
+  v:
+    - { w: 800, src: "/assets/img/travel/Tanger/plage-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tanger/plage-1600.jpg" }
+"/assets/travel/Tunisie/cover.JPEG":
+  w: 1520
+  h: 855
+  r: 1.7778
+  ir: 0.5625
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/cover-800.jpg" }
+    - { w: 1520, src: "/assets/img/travel/Tunisie/cover-1600.jpg" }
+"/assets/travel/Tunisie/IMG_0070.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_0070-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_0070-1600.jpg" }
+"/assets/travel/Tunisie/IMG_0078.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_0078-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_0078-1600.jpg" }
+"/assets/travel/Tunisie/IMG_0082.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_0082-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_0082-1600.jpg" }
+"/assets/travel/Tunisie/IMG_0090.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_0090-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_0090-1600.jpg" }
+"/assets/travel/Tunisie/IMG_0104.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_0104-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_0104-1600.jpg" }
+"/assets/travel/Tunisie/IMG_0111.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_0111-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_0111-1600.jpg" }
+"/assets/travel/Tunisie/IMG_0188.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_0188-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_0188-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9144.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9144-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9144-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9150.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9150-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9150-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9160.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9160-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9160-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9166.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9166-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9166-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9184.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9184-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9184-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9246.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9246-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9246-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9249.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9249-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9249-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9252.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9252-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9252-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9259.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9259-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9259-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9318.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9318-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9318-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9347.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9347-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9347-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9349.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9349-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9349-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9455.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9455-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9455-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9478.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9478-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9478-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9544.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9544-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9544-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9573.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9573-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9573-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9604.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9604-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9604-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9619.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9619-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9619-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9659.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9659-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9659-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9682.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9682-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9682-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9717.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9717-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9717-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9732.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9732-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9732-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9807.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9807-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9807-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9835.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9835-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9835-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9853.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9853-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9853-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9854.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9854-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9854-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9859.JPEG":
+  w: 1536
+  h: 1568
+  r: 0.9796
+  ir: 1.0208
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9859-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9859-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9864.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9864-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9864-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9879.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9879-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9879-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9897.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9897-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9897-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9910.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9910-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9910-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9921.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9921-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9921-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9933.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9933-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9933-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9959.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9959-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9959-1600.jpg" }
+"/assets/travel/Tunisie/IMG_9985.JPEG":
+  w: 1536
+  h: 2048
+  r: 0.7500
+  ir: 1.3333
+  v:
+    - { w: 800, src: "/assets/img/travel/Tunisie/IMG_9985-800.jpg" }
+    - { w: 1536, src: "/assets/img/travel/Tunisie/IMG_9985-1600.jpg" }

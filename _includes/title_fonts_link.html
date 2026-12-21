@@ -1,0 +1,25 @@
+{%- comment -%}
+  Loads the native-title fonts used on this page, subset to the letters of those titles.
+  On a trip page: its own font (with the whole alphabet for an Arabic, Uzbek or Spanish title, so section subtitles can use it). On a page with `title_fonts: all` (the travel list): every trip's.
+{%- endcomment -%}
+{%- if page.title_fonts == "all" -%}{%- assign _items = site.trips -%}{%- else -%}{%- assign _items = "" | split: "" | push: page -%}{%- endif -%}
+{%- assign _fams = "" -%}{%- assign _text = "" -%}
+{%- for _it in _items -%}
+  {%- if _it.title_alt and _it.title_alt_font -%}
+    {%- assign _f = site.data.title_fonts[_it.title_alt_font] -%}
+    {%- if _f -%}
+      {%- assign _key = "family=" | append: _f.google -%}
+      {%- unless _fams contains _key -%}{%- assign _fams = _fams | append: "&" | append: _key -%}{%- endunless -%}
+      {%- assign _text = _text | append: _it.title_alt -%}
+      {%- assign _l2 = _it.title_alt_lang | slice: 0, 2 -%}
+      {%- if page.title_fonts != "all" -%}
+        {%- if _l2 == "ar" -%}{%- assign _text = _text | append: "ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىيـ٠١٢٣٤٥٦٧٨٩" -%}
+        {%- elsif _l2 == "uz" -%}{%- assign _text = _text | append: "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЪЭЮЯабвгдеёжзийклмнопрстуфхцчшъэюяЎўҚқҒғ' -" -%}
+        {%- elsif _l2 == "es" -%}{%- assign _text = _text | append: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzáéíóúñüÁÉÍÓÚÑÜ¡¿' -" -%}{%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if _fams != "" -%}
+  <link href="https://fonts.googleapis.com/css2?{{ _fams | remove_first: '&' }}&text={{ _text | url_encode }}&display=swap" rel="stylesheet">
+{%- endif -%}

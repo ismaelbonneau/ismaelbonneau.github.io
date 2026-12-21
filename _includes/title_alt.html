@@ -1,0 +1,18 @@
+{%- comment -%}
+  A trip's title in the country's own language and script, under the French title.
+  Front matter of the trip:
+    title_alt: "تونس"            the native title
+    title_alt_lang: ar            its language (ar, fa and he are written right to left)
+    title_alt_font: "Reem Kufi"   a font from _data/title_fonts.yml (optional)
+    title_alt_sub: "Oʻzbekiston"  optional second form, smaller, in the site font
+    title_alt_sub_lang: uz-Latn
+    color: "#1d5fa6"              the country colour (at least 4.5:1 on white)
+  Usage: {% include title_alt.html item=page class="title-alt" %}
+{%- endcomment -%}
+{%- assign _t = include.item -%}
+{%- if _t.title_alt -%}
+{%- assign _f = site.data.title_fonts[_t.title_alt_font] -%}
+{%- assign _l = _t.title_alt_lang | default: "" -%}{%- assign _l2 = _l | slice: 0, 2 -%}
+{%- assign _rtl = false -%}{%- if _l2 == "ar" or _l2 == "fa" or _l2 == "he" -%}{%- assign _rtl = true -%}{%- endif -%}
+<p class="{{ include.class | default: 'title-alt' }}"{% if _f %} style="--alt-font:{{ _f.stack }};--alt-weight:{{ _f.weight }};--alt-scale:{{ _f.scale }}"{% endif %}><span lang="{{ _l }}"{% if _rtl %} dir="rtl"{% endif %}>{{ _t.title_alt }}</span>{% if _t.title_alt_sub %}<span class="title-alt-sub" lang="{{ _t.title_alt_sub_lang }}">{{ _t.title_alt_sub }}</span>{% endif %}</p>
+{%- endif -%}

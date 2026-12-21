@@ -1,11 +1,13 @@
 ---
 layout: default
 ---
-<article>
+{%- assign _af = site.data.title_fonts[page.title_alt_font] -%}
+<article{% if page.color or _af %} style="{% if page.color %}--c:{{ page.color }};{% endif %}{% if _af %}--alt-font:{{ _af.stack }};--alt-weight:{{ _af.weight }};--alt-scale:{{ _af.scale }}{% endif %}"{% endif %}>
   <header class="wrap article-head">
     <a class="back" href="{{ '/travel/' | relative_url }}">← Tous les voyages</a>
     <h1>{{ page.title }}</h1>
-    {% if page.summary %}<p class="dek">{{ page.summary }}</p>{% endif %}
+    {% include title_alt.html item=page %}
+    {% if page.summary and page.summary != "" %}<p class="dek">{{ page.summary }}</p>{% endif %}
     <dl class="figures">
       {% if page.country %}<div class="route"><dt class="vh">Pays</dt><dd>{{ page.country }}</dd></div>{% endif %}
       {% if page.period %}<div class="route"><dt class="vh">Période</dt><dd>{{ page.period }}</dd></div>{% endif %}

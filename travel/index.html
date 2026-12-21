@@ -4,6 +4,7 @@ title: Voyages
 section: travel
 lang: fr
 description: Carnet de voyage et photos d'Ismaël Bonneau.
+title_fonts: all
 ---
 {%- assign trips = site.trips | sort: "date" | reverse -%}
 <div class="wrap">
@@ -15,9 +16,11 @@ description: Carnet de voyage et photos d'Ismaël Bonneau.
   <div class="story-list">
     {% for t in trips %}
     {%- include cover.html item=t -%}
-    <article class="story-item{% unless cover_url %} no-photo{% endunless %}">
+    {%- if t.list_photo -%}{%- assign cover_url = t.list_photo -%}{%- endif -%}
+    <article class="story-item{% unless cover_url %} no-photo{% endunless %}"{% if t.color %} style="--c:{{ t.color }}"{% endif %}>
       <div class="story-text">
         <h2><a href="{{ t.url | relative_url }}">{{ t.title }}</a></h2>
+        {% include title_alt.html item=t class="title-alt title-alt-list" %}
         {%- assign show_country = false -%}{%- if t.country and t.country != t.title -%}{%- assign show_country = true -%}{%- endif -%}
         {% if show_country or t.period or t.duration %}
         <dl class="figures">
@@ -26,7 +29,7 @@ description: Carnet de voyage et photos d'Ismaël Bonneau.
           {% if t.duration %}<div class="route"><dt class="vh">Durée</dt><dd>{{ t.duration }}</dd></div>{% endif %}
         </dl>
         {% endif %}
-        {% if t.summary %}<p>{{ t.summary }}</p>{% endif %}
+        {% if t.summary and t.summary != "" %}<p>{{ t.summary }}</p>{% endif %}
         <a class="read" href="{{ t.url | relative_url }}">Lire le récit →</a>
       </div>
       {% if cover_url %}

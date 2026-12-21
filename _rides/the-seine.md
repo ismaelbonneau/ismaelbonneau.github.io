@@ -13,7 +13,7 @@ gpx:
   - fontainebleau_troyes.gpx
   - rouen_le_havre.gpx
   - troyes_source_seine.gpx
-cover: /assets/bicycle/the-seine/IMG_5692.JPEG
+cover: /assets/bicycle/the-seine/cover.JPEG
 photos_dir: /assets/bicycle/the-seine/
 strava_activities: []
 ---

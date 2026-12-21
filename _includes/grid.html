@@ -1,0 +1,24 @@
+{%- comment -%}
+  Photos in lines of 2 (or cols="3"), never cropped: each line is justified like a row
+  (same height across the line), lines are one gutter apart, one caption under the block.
+    {% include grid.html photos="IMG_0082.JPEG, IMG_0090.JPEG, IMG_0104.JPEG, IMG_0111.JPEG" caption="…" %}
+  Any count works: an incomplete last line keeps the width its photos would have in a full line, centred.
+  On phones the lines stay as they are.
+  File names are relative to the page's photos_dir (or start with "/").
+{%- endcomment -%}
+{%- assign names = include.photos | split: "," -%}
+{%- assign cols = include.cols | default: 2 | plus: 0 -%}
+{%- assign n = names.size -%}
+{%- assign lines = n | plus: cols | minus: 1 | divided_by: cols -%}
+{%- capture body -%}
+{%- for li in (1..lines) -%}
+  {%- assign start = li | minus: 1 | times: cols -%}
+  {%- assign sum = 0.0 -%}{%- assign k = 0 -%}
+  {%- for raw in names limit: cols offset: start -%}{%- assign nm = raw | strip -%}{%- assign lead = nm | slice: 0 -%}{%- if lead == "/" -%}{%- assign p = nm -%}{%- else -%}{%- assign p = page.photos_dir | append: nm -%}{%- endif -%}{%- assign d = site.data.photos[p] -%}{%- if d -%}{%- assign sum = sum | plus: d.r -%}{%- else -%}{%- assign sum = sum | plus: 1.3333 -%}{%- endif -%}{%- assign k = k | plus: 1 -%}{%- endfor -%}
+  {%- if li == 1 -%}{%- assign sum1 = sum -%}{%- assign k1 = k -%}{%- endif -%}
+<div class="pb-photos{% if k < cols %} short{% endif %}" style="--sum:{{ sum }};--n1:{{ k | minus: 1 }};--k:{{ k }};--cols:{{ cols }}">
+  {%- for raw in names limit: cols offset: start -%}{%- assign nm = raw | strip -%}{%- assign lead = nm | slice: 0 -%}{%- if lead == "/" -%}{%- assign p = nm -%}{%- else -%}{%- assign p = page.photos_dir | append: nm -%}{%- endif -%}{%- assign d = site.data.photos[p] -%}{%- if d -%}{%- assign r = d.r -%}{%- else -%}{%- assign r = 1.3333 -%}{%- endif -%}{%- assign px = 1120.0 | times: r | divided_by: sum | round -%}{%- assign vw = 100 | divided_by: k -%}{%- assign szr = "(max-width: 700px) " | append: vw | append: "vw, " | append: px | append: "px" -%}{% include pic.html name=nm sizes=szr alt=include.caption %}{%- endfor -%}
+</div>
+{%- endfor -%}
+{%- endcapture -%}
+<div class="pb grid" style="--sum:{{ sum1 }};--n1:{{ k1 | minus: 1 }}">{{ body }}{% if include.caption and include.caption != "" %}<p class="pb-cap">{{ include.caption }}</p>{% endif %}</div>

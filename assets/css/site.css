@@ -349,6 +349,20 @@ mark { background: none; color: inherit; }
   max-width: 14em;
 }
 
+/* the title in the country's own language, under the French one, in the country colour */
+.title-alt {
+  margin: -4px 0 20px;
+  font-family: var(--alt-font, var(--sans));
+  font-weight: var(--alt-weight, 800);
+  font-size: calc(clamp(30px, 4.6vw, 50px) * var(--alt-scale, 1));
+  line-height: 1.15;
+  color: var(--c, var(--ink));
+  text-align: left;
+}
+.story-item .title-alt-list { color: var(--c, var(--ink)); margin: -8px 0 14px; font-size: calc(30px * var(--alt-scale, 1)); }
+.title-alt-list .title-alt-sub { display: none; }
+.title-alt-sub { font-family: var(--sans); font-weight: 600; font-size: max(0.42em, 17px); color: var(--ink-soft); margin-left: 14px; }
+
 .dek {
   font-size: 21px;
   line-height: 1.5;
@@ -384,7 +398,7 @@ mark { background: none; color: inherit; }
 .figures .route dd { font-weight: 600; font-size: 17px; }
 
 .article-cover { margin: 40px auto 0; }
-.article-cover img { margin: 0 auto; max-height: 80vh; width: auto; border-radius: var(--radius); }
+.article-cover img { margin: 0 auto; max-height: 80vh; width: auto; height: auto; border-radius: var(--radius); }
 
 .prose {
   max-width: calc(var(--text) + 2 * var(--gutter));
@@ -399,6 +413,19 @@ mark { background: none; color: inherit; }
   max-width: 16em;
 }
 .prose h2 + p, .prose h3 + p { margin-top: 0; }
+/* a section title doubled in the country's script, in the native-title font and colour */
+.prose .h2-alt {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--alt-font, var(--sans));
+  font-weight: var(--alt-weight, 700);
+  font-size: calc(0.72em * var(--alt-scale, 1));
+  line-height: 1.3;
+  color: var(--c, var(--ink-soft));
+  text-align: left;
+}
+/* Arabic words inside the text read a touch larger than Latin at the same size */
+.prose p [lang="ar"] { font-size: 1.12em; line-height: 1; }
 .prose h2:has(+ .day) { margin-bottom: 8px; }
 /* the day line: measured figures, in mono */
 .prose .day {
@@ -407,7 +434,7 @@ mark { background: none; color: inherit; }
   color: var(--ink-soft);
   margin: 0 0 26px;
 }
-.prose .day b { color: var(--accent-text); font-weight: 600; }
+.prose .day b { color: var(--c, var(--accent-text)); font-weight: 600; }  /* a trip with a country colour uses it */
 .sep { margin: 0 .45em; font-family: var(--mono); }
 .prose blockquote {
   margin: 1.6em 0;
@@ -456,6 +483,21 @@ mark { background: none; color: inherit; }
 .pb.row .part { display: contents; }
 .pb.row figure { flex: calc(var(--ar) * 100) 1 0; }  /* x100: grow factors summing below 1 would leave space */
 .pb.row .pb-cap { max-width: calc(var(--sum) * min(78vh, 760px) + var(--n1) * var(--gap)); margin-left: auto; margin-right: auto; }
+
+/* grids: lines of 2 (or 3) photos, each line justified like a row, one gutter apart */
+.pb.grid .pb-photos { max-width: calc(var(--sum) * min(78vh, 760px) + var(--n1) * var(--gap)); }
+.pb.grid .pb-photos + .pb-photos { margin-top: var(--gap); }
+.pb.grid figure { flex: calc(var(--ar) * 100) 1 0; }
+.pb.grid .pb-photos.short { width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) * var(--k) + (var(--k) - 1) * var(--gap)); }  /* incomplete last line: same size as a full one */
+.pb.grid .pb-cap { max-width: calc(var(--sum) * min(78vh, 760px) + var(--n1) * var(--gap)); margin-left: auto; margin-right: auto; }
+
+/* square plates: a fixed grid of the author's square crops (never cropped here), optional label under each */
+.pb.squares .pb-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 900px; align-items: start; }
+.pb.squares.c4 .pb-photos { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; }
+.pb.squares figcaption { margin-top: 7px; font-size: 15px; line-height: 1.35; color: var(--ink-faint); }
+.pb.squares figcaption b { display: block; color: var(--ink); font-weight: 600; }
+.pb.squares .pb-cap { max-width: 900px; margin-left: auto; margin-right: auto; }
+.pb.squares.c4 .pb-cap { max-width: 46em; margin-left: 0; }
 
 /* single photos, sized by their shape */
 .pb.single.bleed { width: 100vw; }
@@ -649,7 +691,11 @@ mark { background: none; color: inherit; }
   /* a row splits into two justified lines */
   .pb.row .pb-photos { flex-direction: column; }
   .pb.row .part { display: flex; gap: var(--gap); }
-  .pb.row .pb-cap { max-width: none; }
+  .pb.row .pb-cap, .pb.grid .pb-cap { max-width: none; }
+  .pb.squares .pb-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pb.squares.c4 .pb-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pb.squares figcaption { font-size: 14px; }
+  .pb.squares .pb-cap { max-width: none; }
   /* a mosaic: the big photo on top, the stack as a row below */
   .pb.mosaic .pb-photos, .pb.mosaic.right .pb-photos { flex-direction: column; }
   .pb.mosaic .stack { width: 100%; flex-direction: row; }
